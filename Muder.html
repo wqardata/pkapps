@@ -1,206 +1,486 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>لوحة التحكم</title>
 <style>
-:root{--bg:#f4f1ff;--card:#fff;--text:#2b2350;--muted:#6b6490;--brand:#7c4dff;--line:#ddd6f5;--bad:#d84343;--ok:#2e9d5b}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1636;--card:#272048;--text:#f4f0ff;--muted:#b3a9d9;--brand:#a98bff;--line:#3a3166}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding:16px}
-.w{max-width:760px;margin:auto;display:grid;gap:14px}.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
-h1,h2{margin:0}label{font-size:13px;color:var(--muted)}
-input,select,textarea{width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--text);font:inherit}
-.row{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;color:#fff;background:var(--brand);cursor:pointer;white-space:nowrap}
-.btn.g{background:var(--line);color:var(--text)}.btn.d{background:var(--bad)}
-.pv{display:flex;gap:12px;align-items:flex-start}.pv img{width:140px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--line)}
-.f{flex:1;display:grid;gap:8px}.box[hidden],.pn[hidden]{display:none}.pn{display:grid;gap:10px}.st{font-size:13px}.ok{color:var(--ok)}.no{color:var(--bad)}
-.item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.item img{width:64px;height:40px;object-fit:cover;border-radius:8px}.item b{flex:1}.item select{width:auto}
-#lg{width:84px;height:84px;object-fit:contain;border-radius:18px;background:var(--line)}
-</style></head><body><div class="box" id="lock" style="max-width:360px;margin:60px auto">
+:root{--bg:#f0f0f1;--card:#fff;--text:#1d2327;--muted:#646970;--brand:#7c4dff;--line:#dcdcde;--bad:#d63638;--ok:#00a32a;--sb:#1d2327;--sb2:#2c3338;--sb3:#101517;--sbt:#f0f0f1;--sbm:#a7aaad;--okbg:#e7f7ec;--okt:#08752a;--nobg:#fcf0f1;--not:#b32d2e;--hot:#d63638}
+@media(prefers-color-scheme:dark){:root{--bg:#141619;--card:#1f2327;--text:#eceef0;--muted:#a7aaad;--line:#363c42;--brand:#9d7bff;--okbg:#173d24;--okt:#7ee29b;--nobg:#45201f;--not:#ff9a9a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand)}
+h1{margin:0;font-size:24px}h2{margin:0 0 4px;font-size:18px}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:-1px;border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;padding:9px 16px;font-weight:600;color:#fff;background:var(--brand);cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.d{background:var(--bad)}
+.lnk{background:none;border:0;color:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.row{display:flex;gap:8px;align-items:center}
+.muted{color:var(--muted)}.st{font-size:14px;min-height:0}.ok{color:var(--ok)}.no{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+.fld{display:grid;gap:5px}.fld>label{font-size:13px;font-weight:600;color:var(--muted)}
+
+/* ===== تسجيل الدخول ===== */
+#lock{max-width:360px;margin:80px auto;padding:0 16px}
+
+/* ===== الشريط الجانبي (على يمين الصفحة كما في ووردبريس العربي) ===== */
+#sb{position:fixed;top:0;bottom:0;right:0;width:240px;background:var(--sb);color:var(--sbt);display:flex;flex-direction:column;z-index:40;overflow-y:auto}
+#sb .brand{display:flex;align-items:center;gap:10px;padding:16px;font-weight:700;font-size:17px;border-bottom:1px solid #000}
+#sb .brand img{height:30px;width:auto}
+#sb nav{flex:1;padding:8px 0}
+.nv{display:flex;align-items:center;gap:10px;padding:10px 16px;color:var(--sbt);text-decoration:none}
+.nv:hover{background:var(--sb2);color:#fff}
+.nv .ic{width:22px;text-align:center}
+.nv.on,.grp.open>.nv{background:var(--brand);color:#fff}
+.cnt{margin-inline-start:auto;font-size:12px;background:var(--sb2);color:var(--sbm);border-radius:99px;padding:1px 8px}
+.cnt.hot{background:var(--hot);color:#fff}.cnt:empty{display:none}
+.nv.on .cnt,.grp.open>.nv .cnt{background:rgba(0,0,0,.25);color:#fff}
+.sub{display:none;background:var(--sb3);padding:6px 0}
+.grp.open .sub{display:block}
+.sub a{display:block;padding:7px 16px;padding-inline-start:48px;color:var(--sbm);text-decoration:none;font-size:14px}
+.sub a:hover{color:#fff}.sub a.on{color:#fff;font-weight:700}
+.sbf{padding:14px 16px;border-top:1px solid #000;display:grid;gap:10px;font-size:14px}
+.sbf .row{justify-content:space-between}.sbf a:not(.btn){color:var(--sbm)}
+.sbst{color:var(--sbm)}.sbst.hot{color:#ffb4b4}
+#main{margin-right:240px;padding:28px;min-height:100vh}
+.pg{max-width:980px;display:grid;gap:16px}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ph h1{flex:1}
+#mt{display:none}#ov{display:none}
+@media(max-width:860px){
+  #sb{transform:translateX(100%);transition:transform .2s ease;box-shadow:none}
+  body.nav #sb{transform:none;box-shadow:-8px 0 30px rgba(0,0,0,.35)}
+  #main{margin-right:0;padding:16px;padding-top:72px}
+  #mt{display:flex;position:fixed;top:0;left:0;right:0;height:56px;z-index:30;align-items:center;gap:12px;padding:0 12px;background:var(--sb);color:#fff}
+  #mt button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px}
+  #mt b{flex:1}
+  body.nav #ov{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.4)}
+}
+
+/* ===== نظرة عامة ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit;display:grid;gap:2px}
+.stat b{font-size:30px}.stat span{color:var(--muted)}.stat:hover{border-color:var(--brand)}
+.stat.hot b{color:var(--hot)}
+.todo{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.todo li{display:flex;gap:8px;align-items:center}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ===== القوائم ===== */
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 190px;width:auto}
+.list{padding:0;gap:0;overflow:hidden}
+.it{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
+.it:first-child{border-top:0}
+.it.drag{position:relative;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.25);outline:2px solid var(--brand)}
+.hd{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:20px;color:var(--muted);padding:4px 2px;line-height:1}
+.hd.off{opacity:.2;cursor:not-allowed}
+.it img{width:72px;height:45px;object-fit:cover;border-radius:6px;background:var(--line);flex:none}
+.nm{flex:1;min-width:0;display:grid;gap:1px;cursor:pointer}
+.nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.nm:hover b{color:var(--brand)}
+.it .tb{width:auto;max-width:150px;padding:6px 8px}
+.badge{font-size:12px;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--okt)}.badge.no{background:var(--nobg);color:var(--not)}
+.acts{display:flex;gap:4px}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:34px;height:34px;cursor:pointer;font-size:15px}
+.ib:hover{border-color:var(--brand)}.ib.d:hover{border-color:var(--bad)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+@media(max-width:640px){.it{flex-wrap:wrap}.nm{flex:1 1 calc(100% - 120px)}.it .tb{flex:1;max-width:none}.acts{margin-inline-start:auto}}
+
+/* ===== نموذج اللعبة/التطبيق ===== */
+.frm{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+.pvw{display:grid;gap:8px}
+.pvw img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--line)}
+.fields{display:grid;gap:12px}
+.up{position:relative;overflow:hidden}
+.f-err{color:var(--bad);font-size:14px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.sug button{font-size:13px;padding:3px 10px}
+@media(max-width:640px){.frm{grid-template-columns:1fr}.pvw img{max-width:260px}}
+
+/* ===== الإعدادات ===== */
+.imgf{display:flex;gap:14px;align-items:flex-start}
+.imgf img{flex:none;background:var(--line);border-radius:10px;object-fit:contain}
+.imgf .f{flex:1;display:grid;gap:8px;min-width:0}
+@media(max-width:640px){.imgf{flex-direction:column}}
+
+/* ===== التبويبات ===== */
+.tr{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}.tr input{flex:1}.tr .muted{white-space:nowrap;font-size:14px}
+
+/* ===== النشر ===== */
+.chg{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chg li{display:flex;gap:10px;align-items:center}
+.chg .k{width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.k.add{background:var(--okbg);color:var(--okt)}.k.del{background:var(--nobg);color:var(--not)}.k.mod,.k.ord,.k.set{background:var(--line)}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+
+/* ===== نافذة منبثقة وإشعار ===== */
+#dlg{border:0;border-radius:14px;padding:0;width:min(720px,94vw);max-height:90vh;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#dlg::backdrop{background:rgba(0,0,0,.45)}
+.dlgh{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.dlgh h2{flex:1;margin:0}
+.dlgh button{background:none;border:0;font-size:20px;cursor:pointer;color:var(--muted)}
+#dlgb{padding:18px;overflow:auto;max-height:calc(90vh - 130px)}
+.dlgf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:14px;align-items:center;max-width:min(520px,92vw);padding:12px 18px;border-radius:10px;background:#1d2327;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#toast button{background:none;border:0;color:#c3b1ff;font-weight:700;cursor:pointer;white-space:nowrap}
+</style></head><body>
+
+<div id="lock"><div class="card">
   <h2>🔒 تسجيل الدخول</h2>
   <input id="us" placeholder="اسم المستخدم" autocomplete="username">
   <input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">
   <button class="btn" id="lg2">دخول</button>
   <div class="st no" id="le"></div>
-</div>
-<div class="w" id="app" style="display:none">
-<h1>⚙️ لوحة التحكم</h1>
-
-<div class="box"><div class="row" style="justify-content:space-between"><h2>إعدادات المتجر (الصفحة الرئيسية)</h2><button class="btn g" id="th">تعديل</button></div><div class="pn" id="ph" hidden>
-  <div><label>العنوان (يظهر في الصفحة وعند المشاركة)</label><input id="hn"></div>
-  <div><label>الوصف</label><textarea id="hd" rows="2"></textarea></div>
-  <div><label>شعار المتجر (في الهيدر)</label>
-    <div class="row"><img id="hl" alt=""><div class="f">
-      <input id="hlf" type="file" accept="image/*">
-      <input id="hlu" type="url" dir="ltr" placeholder="أو رابط صورة https://...">
-      <button class="btn d" id="hlx">إزالة الشعار</button></div></div></div>
-  <div><label>الصورة (تظهر في الصفحة وفي معاينة المشاركة)</label>
-    <div class="row"><img id="hg" alt="" style="width:140px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--line)"><div class="f">
-      <input id="hf" type="file" accept="image/*">
-      <input id="hu" type="url" dir="ltr" placeholder="أو رابط صورة https://...">
-      <button class="btn d" id="hx">إزالة الصورة</button></div></div></div>
-  <div class="st">تحتوي الصفحة بطاقة باسم الموقع تدخل على المتجر (/play)، وتحتها كل التطبيقات المضافة في «تطبيقات الرئيسية».</div>
 </div></div>
 
-<div class="box"><div class="row" style="justify-content:space-between"><h2>إعدادات متجر ألعاب الأطفال</h2><button class="btn g" id="t1">تعديل</button></div><div class="pn" id="p1" hidden>
-  <div><label>اسم الموقع</label><input id="sn"></div>
-  <div><label>الوصف</label><textarea id="sd" rows="2"></textarea></div>
-  <div><label>الشعار</label>
-    <div class="row"><img id="lg" alt=""><div class="f">
-      <input id="lf" type="file" accept="image/*">
-      <input id="lu" type="url" dir="ltr" placeholder="أو رابط صورة https://...">
-      <button class="btn d" id="lx">إزالة الشعار</button></div></div></div>
-  <div><label>التبويبات (تظهر في المتجر لتصفية الألعاب)</label><div id="tabs" style="display:grid;gap:8px"></div>
-    <div class="row" style="margin-top:8px"><input id="tn" placeholder="تبويب جديد"><button class="btn" id="ta">➕ إضافة</button></div></div></div>
+<div id="app" hidden>
+<header id="mt"><button id="mnu" aria-label="القائمة">☰</button><b>لوحة التحكم</b><span class="cnt hot" id="c-pub2"></span></header>
+<div id="ov"></div>
+<aside id="sb">
+  <div class="brand"><img src="/dev-logo-white.png" alt="" onerror="this.remove()">لوحة التحكم</div>
+  <nav>
+    <a class="nv" data-r="overview" href="#overview"><span class="ic">🏠</span>نظرة عامة</a>
+    <div class="grp" data-g="apps">
+      <a class="nv" href="#apps"><span class="ic">📱</span>متجر التطبيقات<span class="cnt" id="c-apps"></span></a>
+      <div class="sub"><a data-r="apps" href="#apps">كل التطبيقات</a><a data-r="apps-add" href="#apps-add">إضافة تطبيق</a><a data-r="apps-settings" href="#apps-settings">إعدادات المتجر</a></div>
+    </div>
+    <div class="grp" data-g="games">
+      <a class="nv" href="#games"><span class="ic">🎮</span>متجر الألعاب<span class="cnt" id="c-games"></span></a>
+      <div class="sub"><a data-r="games" href="#games">كل الألعاب</a><a data-r="games-add" href="#games-add">إضافة لعبة</a><a data-r="games-tabs" href="#games-tabs">التبويبات</a><a data-r="games-settings" href="#games-settings">إعدادات المتجر</a></div>
+    </div>
+    <a class="nv" data-r="publish" href="#publish"><span class="ic">🚀</span>النشر<span class="cnt hot" id="c-pub"></span></a>
+  </nav>
+  <div class="sbf">
+    <div class="sbst" id="sbst"></div>
+    <a class="btn" href="#publish" id="pubq">🚀 مراجعة ونشر</a>
+    <div class="row"><a href="/" target="_blank" rel="noopener">فتح المتجر ↗</a><button class="lnk" id="out" style="color:var(--sbm)">خروج</button></div>
+  </div>
+</aside>
+<main id="main"></main>
 </div>
 
-<button class="btn" id="t2">➕ إضافة لعبة</button>
-<div class="box" id="p2" hidden><h2>إضافة لعبة</h2>
-  <div class="row"><input id="u" type="url" placeholder="https://my-game.vercel.app" dir="ltr"><button class="btn" id="go">جلب</button></div>
-  <div class="st" id="st"></div>
-  <div class="pv" id="pv" hidden><img id="im" alt=""><div class="f">
-    <input id="n" placeholder="اسم اللعبة"><textarea id="d" rows="2" placeholder="الوصف"></textarea>
-    <select id="a"></select>
-    <div class="row"><input id="tn3" placeholder="تبويب جديد"><button class="btn g" id="ta3">➕ تبويب</button></div>
-    <button class="btn" id="add">➕ إضافة للمتجر</button></div></div>
-</div>
+<dialog id="dlg"><div class="dlgh"><h2 id="dlgt"></h2><button type="button" id="dlgx" aria-label="إغلاق">✕</button></div><div id="dlgb"></div><div class="dlgf" id="dlgf"></div></dialog>
+<div id="toast" role="status" hidden></div>
 
-<div class="box"><div class="row" style="justify-content:space-between"><h2>الألعاب الحالية</h2><button class="btn g" id="t3">تعديل</button></div><div class="pn" id="p3" hidden><div class="row"><input id="tn2" placeholder="تبويب جديد"><button class="btn g" id="ta2">➕ تبويب</button></div><div id="list"></div></div>
-</div>
-
-<div class="box"><div class="row" style="justify-content:space-between"><h2>تطبيقات الرئيسية (/)</h2><button class="btn g" id="t4">تعديل</button></div><div class="pn" id="p4" hidden>
-  <div class="row"><input id="au" type="url" placeholder="https://my-app.vercel.app" dir="ltr"><button class="btn" id="ago">جلب</button></div>
-  <div class="st" id="ast"></div>
-  <div class="pv" id="apv" hidden><img id="aim" alt=""><div class="f">
-    <input id="an" placeholder="اسم التطبيق"><textarea id="ad" rows="2" placeholder="الوصف"></textarea>
-    <button class="btn" id="aadd">➕ إضافة للرئيسية</button></div></div>
-  <div id="alist"></div>
-</div></div>
-
-<div class="box">
-  <button class="btn" id="pub">🚀 نشر الآن</button>
-  <button class="btn g" id="rst" type="button">↺ تجاهل المسودة وتحميل من الخادم</button>
-  <div class="st" id="ps"></div>
-</div>
 <script>
-var CRED=null,$=id=>document.getElementById(id),KEY='store_draft',cur=null,
-D={site:{name:'ألعاب الصغار',desc:'',logo:'',tabs:['3-5','6-8','9-12']},home:{title:'ألعاب الصغار',desc:'',image:'',logo:''},games:[],apps:[]};
-function norm(d){if(Array.isArray(d))d={site:D.site,home:D.home,games:d};d.site=Object.assign({},D.site,d.site||{});d.home=Object.assign({},D.home,d.home||{});d.games=d.games||[];d.apps=d.apps||[];d.games.forEach(g=>{if(!g.tab&&g.age){g.tab=g.age;if(!d.site.tabs.includes(g.tab))d.site.tabs.push(g.tab)}});return d}
-/* المسودة تُستخدم فقط إن كانت مبنية على نسخة games.json الحالية في الخادم؛ وإلا (مسودة قديمة أو فارغة) نحمّل الألعاب من الخادم */
-var BKEY='store_draft_base',saved=null,sbase=null;
+var CRED=null,$=id=>document.getElementById(id),KEY='store_draft',BKEY='store_draft_base',PKEY='store_published';
+var DEF={site:{name:'ألعاب الصغار',desc:'',logo:'',tabs:['3-5','6-8','9-12']},home:{title:'ألعاب الصغار',desc:'',image:'',logo:''},games:[],apps:[]};
+var KIND={
+  apps:{one:'تطبيق',the:'التطبيق',many:'التطبيقات',store:'متجر التطبيقات',ph:'https://my-app.vercel.app'},
+  games:{one:'لعبة',the:'اللعبة',many:'الألعاب',store:'متجر الألعاب',ph:'https://my-game.vercel.app'}
+};
+var clone=o=>JSON.parse(JSON.stringify(o)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+var esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function norm(d){d=clone(d||{});if(Array.isArray(d))d={games:d};
+  d.site=Object.assign(clone(DEF.site),d.site||{});d.home=Object.assign(clone(DEF.home),d.home||{});
+  if(!Array.isArray(d.site.tabs))d.site.tabs=[];d.games=Array.isArray(d.games)?d.games:[];d.apps=Array.isArray(d.apps)?d.apps:[];
+  d.games.forEach(g=>{if(!g.tab&&g.age){g.tab=g.age;if(!d.site.tabs.includes(g.tab))d.site.tabs.push(g.tab)}});return d}
+/* نسخة مطابقة من slug في api/_net.js وplay.html وgame.html وsw.js */
+var slug=u=>{try{var x=new URL(u),p=x.pathname.replace(/\/+$/,'');return (x.hostname+(p?'-'+p:'')).replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase()}catch(e){return ''}};
+var okUrl=v=>{try{return new URL(v).protocol==='https:'}catch(e){return false}};
+var okImg=v=>!v||/^https?:\/\//i.test(v)||/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(v);
+var host=u=>{try{return new URL(u).hostname}catch(e){return u||''}};
 function hsh(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
-try{saved=JSON.parse(localStorage.getItem(KEY)||'null');sbase=localStorage.getItem(BKEY)}catch(e){}
-fetch('games.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{var h=hsh(t);
-  if(saved&&sbase===h){D=norm(saved)}
-  else{D=norm(JSON.parse(t));try{localStorage.setItem(BKEY,h);localStorage.removeItem(KEY)}catch(e){}}
-  ui()}).catch(()=>{if(saved)D=norm(saved);ui()});
-/* الشعارات تُحفظ WebP (أصغر بنحو 6 مرات مع بقاء الشفافية)؛ Safari لا يرمّز WebP فنرجع إلى PNG */
-function webp(c){var u=c.toDataURL('image/webp',.9);return u.indexOf('data:image/webp')===0?u:c.toDataURL('image/png')}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}ui()}
-function opts(sel,v){sel.innerHTML='';D.site.tabs.forEach(t=>{var o=document.createElement('option');o.textContent=t;o.value=t;sel.appendChild(o)});if(v)sel.value=v}
 
-function ui(){
-  var s=D.site;$('sn').value=s.name;$('sd').value=s.desc;$('lg').src=s.logo||'';$('lu').value=/^data:/.test(s.logo||'')?'':(s.logo||'');
-  var h=D.home;$('hn').value=h.title;$('hd').value=h.desc;$('hg').src=h.image||'';$('hl').src=h.logo||'';$('hlu').value=/^data:/.test(h.logo||'')?'':(h.logo||'');$('hu').value=/^data:/.test(h.image||'')?'':(h.image||'');
-  var T=$('tabs');T.innerHTML='';
-  s.tabs.forEach((t,i)=>{var r=document.createElement('div');r.className='row';
-    r.innerHTML='<input><button class="btn d">حذف</button>';var inp=r.querySelector('input');inp.value=t;
-    inp.onchange=()=>{var nv=inp.value.trim();if(!nv||s.tabs.includes(nv)){inp.value=t;return}
-      D.games.forEach(g=>{if(g.tab===t)g.tab=nv});s.tabs[i]=nv;save()};
-    r.querySelector('button').onclick=()=>{if(!confirm('حذف التبويب «'+t+'»؟ ستبقى ألعابه بلا تبويب.'))return;
-      D.games.forEach(g=>{if(g.tab===t)g.tab=''});s.tabs.splice(i,1);save()};
-    T.appendChild(r)});
-  var al=$('alist');al.innerHTML=D.apps.length?'':'<div class="st">لا توجد تطبيقات في الرئيسية.</div>';
-  D.apps.forEach((g,i)=>{var d=document.createElement('div');d.className='item';
-    d.innerHTML='<img alt=""><b></b><span class="st"></span>'+MV()+'<button class="btn d">حذف</button>';
-    d.querySelector('img').src=g.image||'';d.querySelector('b').textContent=g.name;
-    d.querySelector('.st').textContent=g.pwa?'✓ PWA':'✗ غير PWA';
-    wireMv(d,D.apps,i);
-    d.querySelector('.btn.d').onclick=()=>{D.apps.splice(i,1);save()};al.appendChild(d)});
-  opts($('a'));
-  var l=$('list');l.innerHTML=D.games.length?'':'<div class="st">لا توجد ألعاب.</div>';
-  D.games.forEach((g,i)=>{var d=document.createElement('div');d.className='item';
-    d.innerHTML='<img alt=""><b></b><span class="st"></span><select></select>'+MV()+'<button class="btn d">حذف</button>';
-    d.querySelector('img').src=g.image||'';d.querySelector('b').textContent=g.name;
-    d.querySelector('.st').textContent=g.pwa?'✓ PWA':'✗ غير PWA';
-    var se=d.querySelector('select');opts(se);var e=document.createElement('option');e.value='';e.textContent='بلا تبويب';se.appendChild(e);se.value=g.tab||'';
-    se.onchange=()=>{g.tab=se.value;save()};
-    wireMv(d,D.games,i);
-    d.querySelector('.btn.d').onclick=()=>{D.games.splice(i,1);save()};l.appendChild(d)})}
+/* ===== البيانات والمسودة =====
+   D: ما تعدّله الآن (يُحفظ مسودةً في المتصفح). BASE: آخر نسخة منشورة، وبالمقارنة معها تُحسب التعديلات.
+   بعد النشر يحتاج Vercel دقيقة لإعادة البناء، فنحفظ ما نُشر في PKEY كي لا تظهر التعديلات وكأنها لم تُنشر. */
+var D=norm(DEF),BASE=norm(DEF),SH='',LOADED=false,CONFLICT=null;
+var saved=null,sbase=null,pub=null;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'null');sbase=localStorage.getItem(BKEY);pub=JSON.parse(localStorage.getItem(PKEY)||'null')}catch(e){}
+function clearDraft(){try{localStorage.removeItem(KEY);localStorage.removeItem(BKEY);localStorage.removeItem(PKEY)}catch(e){}}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(BKEY,SH)}catch(e){toast('تعذر حفظ المسودة في المتصفح')}}
+function save(){store();badge()}
+var READY=fetch('games.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  var S=norm(JSON.parse(t)),P=pub?norm(pub):null;SH=hsh(t);LOADED=true;
+  if(!saved){D=S;BASE=clone(S)}
+  else{var sv=norm(saved);
+    if(sbase===SH){D=sv;BASE=P||S}                      // المسودة مبنية على نسخة الخادم الحالية
+    else if(same(sv,S)){D=S;BASE=clone(S);clearDraft()}        // المسودة هي نفسها ما على الخادم (نُشرت)
+    else if(P&&same(P,S)){D=sv;BASE=S;try{localStorage.removeItem(PKEY)}catch(e){}store()} // نشرُنا وصل وبعده تعديلات جديدة
+    else{D=S;BASE=clone(S);CONFLICT=sv}                        // الخادم تغيّر من مكان آخر: نسأل بدل الحذف بصمت
+  }
+  if(sbase!==SH&&!CONFLICT)try{localStorage.removeItem(PKEY)}catch(e){}
+}).catch(()=>{if(saved){D=norm(saved)}BASE=clone(D);setTimeout(()=>toast('تعذر تحميل games.json من الخادم، تُعرض المسودة المحفوظة'),600)});
 
-/* تغيير الترتيب: المتجر يعرض العناصر بترتيبها في القائمة، فتحريكها هنا يغيّر ترتيبها في المتجر بعد النشر */
-function MV(){return '<button class="btn g mv" type="button" data-d="-1" aria-label="أعلى">▲</button><button class="btn g mv" type="button" data-d="1" aria-label="أسفل">▼</button>'}
-function wireMv(d,arr,i){d.querySelectorAll('.mv').forEach(b=>{var j=i+(+b.dataset.d);
-  if(j<0||j>=arr.length){b.disabled=true;b.style.opacity='.35';b.style.cursor='default';return}
-  b.onclick=()=>{var t=arr[i];arr[i]=arr[j];arr[j]=t;save()}})}
+/* ===== حساب التعديلات غير المنشورة ===== */
+function changes(){var c=[],a=BASE,b=D;
+  [['home','title','عنوان متجر التطبيقات'],['home','desc','وصف متجر التطبيقات'],['home','logo','شعار متجر التطبيقات'],['home','image','صورة متجر التطبيقات'],
+   ['site','name','اسم متجر الألعاب'],['site','desc','وصف متجر الألعاب'],['site','logo','شعار متجر الألعاب']]
+   .forEach(f=>{if((a[f[0]][f[1]]||'')!==(b[f[0]][f[1]]||''))c.push({t:'set',s:'تغيّر '+f[2]})});
+  if(!same(a.site.tabs,b.site.tabs))c.push({t:'set',s:'تغيّرت التبويبات'});
+  ['apps','games'].forEach(k=>{var K=KIND[k],A=a[k],B=b[k],ma=new Map(A.map(x=>[slug(x.url),x])),mb=new Map(B.map(x=>[slug(x.url),x]));
+    B.forEach(x=>{var id=slug(x.url);if(!ma.has(id))c.push({t:'add',s:'إضافة '+K.one+': '+x.name});else if(!same(ma.get(id),x))c.push({t:'mod',s:'تعديل '+K.one+': '+x.name})});
+    A.forEach(x=>{if(!mb.has(slug(x.url)))c.push({t:'del',s:'حذف '+K.one+': '+x.name})});
+    var oa=A.map(x=>slug(x.url)).filter(i=>mb.has(i)),ob=B.map(x=>slug(x.url)).filter(i=>ma.has(i));
+    if(!same(oa,ob))c.push({t:'ord',s:'تغيّر ترتيب '+K.many})});
+  return c}
+function badge(){var n=changes().length;
+  $('c-pub').textContent=n||'';$('c-pub2').textContent=n||'';$('c-apps').textContent=D.apps.length;$('c-games').textContent=D.games.length;
+  var s=$('sbst');s.className='sbst'+(n?' hot':'');s.textContent=n?'● '+n+' تعديل غير منشور':'✓ لا توجد تعديلات غير منشورة'}
 
-function tg(b,p,o,c){b.onclick=function(){var h=p.hidden;p.hidden=!h;b.textContent=h?c:o}}
-tg($('th'),$('ph'),'تعديل','إغلاق');tg($('t4'),$('p4'),'تعديل','إغلاق');tg($('t1'),$('p1'),'تعديل','إغلاق');tg($('t2'),$('p2'),'➕ إضافة لعبة','✕ إغلاق');tg($('t3'),$('p3'),'تعديل','إغلاق');
-$('hn').onchange=()=>{D.home.title=$('hn').value.trim()||D.home.title;save()};
-$('hd').onchange=()=>{D.home.desc=$('hd').value.trim();save()};
-$('hu').onchange=()=>{D.home.image=$('hu').value.trim();save()};
-$('hx').onclick=()=>{D.home.image='';save()};
-$('hlu').onchange=()=>{D.home.logo=$('hlu').value.trim();save()};
-$('hlx').onclick=()=>{D.home.logo='';save()};
-$('hlf').onchange=e=>{var f=e.target.files[0];if(!f)return;var im=new Image(),u=URL.createObjectURL(f);
-  im.onload=()=>{var k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');
-    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    D.home.logo=webp(c);URL.revokeObjectURL(u);save()};im.src=u};
-$('hf').onchange=e=>{var f=e.target.files[0];if(!f)return;var im=new Image(),u=URL.createObjectURL(f);
-  im.onload=()=>{var k=Math.min(1,1200/im.width),c=document.createElement('canvas');
-    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-    D.home.image=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);save()};im.src=u};
-$('sn').onchange=()=>{D.site.name=$('sn').value.trim()||D.site.name;save()};
-$('sd').onchange=()=>{D.site.desc=$('sd').value.trim();save()};
-$('lu').onchange=()=>{D.site.logo=$('lu').value.trim();save()};
-$('lx').onclick=()=>{D.site.logo='';save()};
-$('lf').onchange=e=>{var f=e.target.files[0];if(!f)return;var im=new Image(),u=URL.createObjectURL(f);
-  im.onload=()=>{var k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');
-    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    D.site.logo=webp(c);URL.revokeObjectURL(u);save()};im.src=u};
-function addTab(i,sel){var v=$(i).value.trim();if(!v||D.site.tabs.includes(v))return;D.site.tabs.push(v);$(i).value='';save();if(sel)$('a').value=v}
-$('ta').onclick=()=>addTab('tn');$('ta2').onclick=()=>addTab('tn2');$('ta3').onclick=()=>addTab('tn3',1);
-
-$('go').onclick=async()=>{
-  var u=$('u').value.trim();if(!u)return;var s=$('st');s.className='st';s.textContent='جارٍ الجلب...';$('pv').hidden=true;
-  if(!CRED){location.reload();return}var pw=CRED.p,us=CRED.u;
-  try{var r=await fetch('/api/meta?url='+encodeURIComponent(u),{headers:H(us,pw)});
-    if(r.status===401){location.reload();return}
-    var m=await r.json();if(!r.ok)throw 0;
-    cur=m;$('im').src=m.image||'';$('n').value=m.title;$('d').value=m.description;$('pv').hidden=false;
-    s.className='st '+(m.pwa?'ok':'no');
-    s.textContent=m.pwa?'✓ اللعبة قابلة للتثبيت (manifest موجود)':'✗ لم يُعثر على manifest صالح، لن يعمل التثبيت حتى تضيفه';
-  }catch(e){s.className='st no';s.textContent='تعذر جلب الرابط. تأكد منه.'}};
-var curA=null;
-$('ago').onclick=async()=>{
-  var u=$('au').value.trim();if(!u)return;var s=$('ast');s.className='st';s.textContent='جارٍ الجلب...';$('apv').hidden=true;
-  if(!CRED){location.reload();return}var pw=CRED.p,us=CRED.u;
-  try{var r=await fetch('/api/meta?url='+encodeURIComponent(u),{headers:H(us,pw)});
-    if(r.status===401){location.reload();return}
-    var m=await r.json();if(!r.ok)throw 0;
-    curA=m;$('aim').src=m.image||'';$('an').value=m.title;$('ad').value=m.description;$('apv').hidden=false;
-    s.className='st '+(m.pwa?'ok':'no');
-    s.textContent=m.pwa?'✓ التطبيق قابل للتثبيت (manifest موجود)':'✗ لم يُعثر على manifest صالح، لن يعمل التثبيت حتى تضيفه';
-  }catch(e){s.className='st no';s.textContent='تعذر جلب الرابط. تأكد منه.'}};
-$('aadd').onclick=()=>{if(!curA)return;/* الجديد في أعلى القائمة */D.apps.unshift({name:$('an').value||curA.title,desc:$('ad').value,url:curA.url,image:curA.image,icon:curA.icon,pwa:curA.pwa});
-  save();$('apv').hidden=true;$('au').value='';$('ast').textContent='تمت الإضافة ✓';curA=null};
-$('add').onclick=()=>{if(!cur)return;/* اللعبة الجديدة تظهر في أعلى القائمة */D.games.unshift({name:$('n').value||cur.title,desc:$('d').value,tab:$('a').value,url:cur.url,image:cur.image,icon:cur.icon,pwa:cur.pwa});
-  save();$('pv').hidden=true;$('u').value='';$('st').textContent='تمت الإضافة ✓';cur=null};
-
-$('pub').onclick=async()=>{var s=$('ps');s.className='st';s.textContent='جارٍ النشر...';
-  var pw=CRED&&CRED.p,us=CRED&&CRED.u;
-  try{var r=await fetch('/api/publish',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H(us,pw)),body:JSON.stringify(D)});
-    var j={};try{j=await r.json()}catch(e){}
-    if(r.status===401){location.reload();return}
-    if(r.ok){s.className='st ok';s.textContent='✓ أُرسلت التعديلات إلى GitHub. سيعيد Vercel النشر وتظهر بعد دقيقة تقريباً.'}
-    else{s.className='st no';s.textContent='تعذر النشر: '+(j.error||r.status)}
-  }catch(e){s.className='st no';s.textContent='تعذر الاتصال بالخادم.'}};
-$('rst').onclick=()=>{if(!confirm('سيتم تجاهل تعديلاتك غير المنشورة وتحميل الألعاب من الخادم. متابعة؟'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(BKEY)}catch(e){}location.reload()};
+/* ===== أدوات واجهة ===== */
+var TT=null;
+function toast(msg,act,fn){var t=$('toast');t.innerHTML='';var s=document.createElement('span');s.textContent=msg;t.appendChild(s);
+  if(act){var b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.hidden=true;fn()};t.appendChild(b)}
+  t.hidden=false;clearTimeout(TT);TT=setTimeout(()=>t.hidden=true,act?8000:3500)}
+/* نافذة منبثقة عامة: buttons = [{label, cls, fn}]؛ إن أعادت fn القيمة false تبقى النافذة مفتوحة */
+function dialog(title,body,buttons,onClose){var d=$('dlg');$('dlgt').textContent=title;var b=$('dlgb');b.innerHTML='';
+  if(typeof body==='string')b.innerHTML=body;else b.appendChild(body);
+  var f=$('dlgf');f.innerHTML='';buttons.forEach(x=>{var e=document.createElement('button');e.type='button';e.className='btn '+(x.cls||'');e.textContent=x.label;
+    e.onclick=()=>{if(x.fn&&x.fn()===false)return;d.close()};f.appendChild(e)});
+  d.onclose=()=>{onClose&&onClose()};$('dlgx').onclick=()=>d.close();d.showModal()}
 function H(u,p){return{'x-admin-user':encodeURIComponent(u),'x-admin-password':encodeURIComponent(p)}}
-async function login(u,p){try{var r=await fetch('/api/meta?check=1',{headers:H(u,p)});
-  if(r.ok){CRED={u:u,p:p};$('lock').style.display='none';$('app').style.display='grid';return true}}catch(e){}
-  CRED=null;return false}
-$('lg2').onclick=async()=>{$('le').textContent='';if(!await login($('us').value.trim(),$('pw').value))$('le').textContent='اسم المستخدم أو كلمة المرور غير صحيحة'};
-$('pw').onkeydown=e=>{if(e.key==='Enter')$('lg2').onclick()};
+async function meta(u){var r=await fetch('/api/meta?url='+encodeURIComponent(u),{headers:H(CRED.u,CRED.p)});
+  if(r.status===401){location.reload();throw 0}var m=await r.json();if(!r.ok)throw 0;return m}
+/* ضغط الصور قبل حفظها داخل games.json: الشعارات WebP (Safari لا يرمّزه فنرجع إلى PNG)، والصور JPEG */
+function webp(c){var u=c.toDataURL('image/webp',.9);return u.indexOf('data:image/webp')===0?u:c.toDataURL('image/png')}
+function shrink(file,mode,cb){var im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{var max=mode==='logo'?256:mode==='photo'?1200:480,k=mode==='logo'?Math.min(1,max/Math.max(im.width,im.height)):Math.min(1,max/im.width),
+    c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var x=c.getContext('2d');
+    if(mode!=='logo'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    cb(mode==='logo'?webp(c):c.toDataURL('image/jpeg',mode==='photo'?.82:.8))};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast('تعذرت قراءة الصورة')};im.src=u}
+function tabOptions(sel,v){sel.innerHTML='';[['','بلا تبويب']].concat(D.site.tabs.map(t=>[t,t])).concat([['__new','➕ تبويب جديد…']]).forEach(o=>{
+    var e=document.createElement('option');e.value=o[0];e.textContent=o[1];sel.appendChild(e)});sel.value=v||''}
+function wireTabSelect(sel,get,set){sel.onchange=()=>{if(sel.value!=='__new'){set(sel.value);return}
+  var n=(prompt('اسم التبويب الجديد')||'').trim();
+  if(n&&!D.site.tabs.includes(n)){D.site.tabs.push(n);save()}
+  tabOptions(sel,n&&D.site.tabs.includes(n)?n:get());if(n)set(sel.value)}}
+
+/* ===== التوجيه بين الصفحات (#apps، #games?p=nopwa ...) ===== */
+var ROUTES={overview:vOverview,apps:m=>vList(m,'apps'),'apps-add':m=>vAdd(m,'apps'),'apps-settings':vAppsSettings,
+  games:m=>vList(m,'games'),'games-add':m=>vAdd(m,'games'),'games-tabs':vTabs,'games-settings':vGamesSettings,publish:vPublish};
+var PARAMS=new URLSearchParams();
+function route(){var h=location.hash.slice(1).split('?'),r=ROUTES[h[0]]?h[0]:'overview';PARAMS=new URLSearchParams(h[1]||'');
+  document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  document.querySelectorAll('.grp').forEach(g=>g.classList.toggle('open',g.dataset.g===r.split('-')[0]));
+  document.body.classList.remove('nav');var m=$('main');m.innerHTML='';var p=document.createElement('div');p.className='pg';m.appendChild(p);ROUTES[r](p);badge();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ===== نظرة عامة ===== */
+function vOverview(m){var n=changes().length,np=k=>D[k].filter(x=>!x.pwa).length,nt=D.games.filter(g=>!g.tab).length;
+  var todo=[];if(n)todo.push(['#publish','لديك '+n+' تعديل غير منشور','🚀']);
+  if(np('apps'))todo.push(['#apps?p=nopwa',np('apps')+' تطبيق غير قابل للتثبيت (لا يوجد manifest صالح)','⚠️']);
+  if(np('games'))todo.push(['#games?p=nopwa',np('games')+' لعبة غير قابلة للتثبيت (لا يوجد manifest صالح)','⚠️']);
+  if(nt)todo.push(['#games?t=__none',nt+' لعبة بلا تبويب، فلا تظهر عند تصفية المتجر','🏷️']);
+  m.innerHTML=`<div class="ph"><h1>نظرة عامة</h1></div>
+  <div class="stats">
+    <a class="stat" href="#apps"><b>${D.apps.length}</b><span>تطبيقات</span></a>
+    <a class="stat" href="#games"><b>${D.games.length}</b><span>ألعاب</span></a>
+    <a class="stat" href="#games-tabs"><b>${D.site.tabs.length}</b><span>تبويبات</span></a>
+    <a class="stat${n?' hot':''}" href="#publish"><b>${n}</b><span>تعديلات غير منشورة</span></a>
+  </div>
+  <div class="card"><h2>تحتاج انتباهك</h2>${todo.length?'<ul class="todo">'+todo.map(t=>`<li>${t[2]} <a href="${t[0]}">${esc(t[1])}</a></li>`).join('')+'</ul>':'<div class="ok">✓ كل شيء على ما يرام</div>'}</div>
+  <div class="card"><h2>اختصارات</h2><div class="quick">
+    <a class="btn" href="#apps-add">➕ إضافة تطبيق</a><a class="btn" href="#games-add">➕ إضافة لعبة</a>
+    <a class="btn g" href="/" target="_blank" rel="noopener">فتح متجر التطبيقات ↗</a><a class="btn g" href="/play" target="_blank" rel="noopener">فتح متجر الألعاب ↗</a></div></div>`}
+
+/* ===== قائمة التطبيقات / الألعاب ===== */
+function vList(m,k){var K=KIND[k],arr=D[k],G=k==='games',F={q:PARAMS.get('q')||'',t:PARAMS.get('t')||'',p:PARAMS.get('p')||''};
+  m.innerHTML=`<div class="ph"><h1>كل ${K.many} <span class="muted" id="ln"></span></h1><a class="btn" href="#${k}-add">➕ إضافة ${K.one}</a></div>
+  <div class="card tools"><input type="search" id="q" placeholder="بحث بالاسم أو الوصف أو الرابط...">
+    ${G?'<select id="ft"></select>':''}
+    <select id="fp"><option value="">الكل</option><option value="pwa">قابلة للتثبيت (PWA)</option><option value="nopwa">غير قابلة للتثبيت</option></select></div>
+  <div class="st muted" id="hint"></div>
+  <div class="card list" id="lst"></div>`;
+  var q=$('q'),fp=$('fp'),ft=$('ft');q.value=F.q;fp.value=F.p;
+  if(G){ft.innerHTML='<option value="">كل التبويبات</option>'+D.site.tabs.map(t=>`<option>${esc(t)}</option>`).join('')+'<option value="__none">بلا تبويب</option>';ft.value=F.t;ft.onchange=()=>{F.t=ft.value;draw()}}
+  q.oninput=()=>{F.q=q.value.trim().toLowerCase();draw()};fp.onchange=()=>{F.p=fp.value;draw()};F.q=F.q.toLowerCase();
+  var L=$('lst');
+  function pass(x){if(F.q&&![x.name,x.desc,x.url].join(' ').toLowerCase().includes(F.q))return false;
+    if(F.p==='pwa'&&!x.pwa||F.p==='nopwa'&&x.pwa)return false;
+    if(G&&F.t&&(F.t==='__none'?!!x.tab:x.tab!==F.t))return false;return true}
+  function draw(){var filtered=!!(F.q||F.p||F.t),idx=arr.map((x,i)=>i).filter(i=>pass(arr[i]));
+    $('ln').textContent='('+(filtered?idx.length+' من '+arr.length:arr.length)+')';
+    $('hint').textContent=filtered?'السحب لتغيير الترتيب معطّل أثناء البحث أو التصفية.':arr.length>1?'اسحب ⠿ لتغيير الترتيب. الترتيب هنا هو ترتيب الظهور في '+K.store+'.':'';
+    if(!idx.length){L.innerHTML=`<div class="empty">${arr.length?'لا توجد نتائج مطابقة.':'لا يوجد '+K.many+' بعد. <a href="#'+k+'-add">أضف '+K.one+'</a>'}</div>`;return}
+    L.innerHTML=idx.map(i=>{var x=arr[i];return `<div class="it" data-i="${i}">
+      <span class="hd${filtered?' off':''}" title="اسحب لتغيير الترتيب">⠿</span>
+      <img loading="lazy" alt="" src="${esc(x.image||x.icon||'')}" onerror="this.style.visibility='hidden'">
+      <div class="nm" data-a="edit"><b>${esc(x.name||'(بلا اسم)')}</b><small>${esc(host(x.url))}</small></div>
+      ${G?'<select class="tb" aria-label="التبويب"></select>':''}
+      <span class="badge ${x.pwa?'ok':'no'}">${x.pwa?'✓ PWA':'✗ غير PWA'}</span>
+      <div class="acts"><button class="ib" data-a="edit" title="تعديل">✏️</button><button class="ib" data-a="top" title="نقل إلى الأعلى">⤒</button><button class="ib" data-a="bottom" title="نقل إلى الأسفل">⤓</button><button class="ib d" data-a="del" title="حذف">🗑️</button></div></div>`}).join('');
+    if(G)L.querySelectorAll('.it').forEach(r=>{var x=arr[+r.dataset.i],s=r.querySelector('.tb');tabOptions(s,x.tab);
+      wireTabSelect(s,()=>x.tab||'',v=>{x.tab=v;save();if(F.t)draw()})});
+    if(!filtered)L.querySelectorAll('.hd').forEach(h=>drag(h))}
+  L.onclick=e=>{var b=e.target.closest('[data-a]');if(!b)return;var i=+b.closest('.it').dataset.i,x=arr[i],a=b.dataset.a;
+    if(a==='edit')editItem(k,i,draw);
+    else if(a==='top'||a==='bottom'){arr.splice(i,1);a==='top'?arr.unshift(x):arr.push(x);save();draw();toast('نُقل «'+x.name+'» إلى '+(a==='top'?'الأعلى':'الأسفل'))}
+    else if(a==='del'){if(!confirm('حذف '+K.the+' «'+x.name+'»؟'))return;arr.splice(i,1);save();draw();
+      toast('حُذف «'+x.name+'»','تراجع',()=>{arr.splice(Math.min(i,arr.length),0,x);save();draw()})}};
+  /* سحب وإفلات بمؤشر الفأرة أو اللمس على المقبض ⠿ */
+  function drag(h){h.onpointerdown=e=>{if(e.button)return;e.preventDefault();var row=h.closest('.it'),before=[...L.children].map(r=>r.dataset.i).join();
+    /* نستمع على المستند لا على المقبض: نقل الصف داخل الصفحة يُسقط pointer capture فتضيع حركة الإفلات */
+    row.classList.add('drag');
+    var mv=ev=>{if(ev.pointerId!==e.pointerId)return;var y=ev.clientY,sib=[...L.querySelectorAll('.it:not(.drag)')].find(s=>{var r=s.getBoundingClientRect();return y<r.top+r.height/2});
+      sib?L.insertBefore(row,sib):L.appendChild(row);if(y<70)scrollBy(0,-14);else if(y>innerHeight-70)scrollBy(0,14)};
+    var up=ev=>{if(ev.pointerId!==e.pointerId)return;document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);row.classList.remove('drag');
+      var order=[...L.children].map(r=>+r.dataset.i);if(order.join()===before)return;
+      var na=order.map(i=>arr[i]);arr.splice(0,arr.length,...na);save();draw()};
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}}
+  draw()}
+
+/* ===== نموذج بيانات لعبة/تطبيق (يُستخدم في الإضافة والتعديل) ===== */
+function itemForm(k,it,isEdit){var el=document.createElement('div');el.className='frm';
+  var st={img:it.image||'',icon:it.icon||'',pwa:!!it.pwa,kind:k,tab:it.tab||''};
+  el.innerHTML=`<div class="pvw"><img class="f-img" alt=""><span class="badge f-pwa"></span></div>
+  <div class="fields">
+    <div class="fld"><label>الاسم</label><input class="f-n" maxlength="80"></div>
+    <div class="fld"><label>الوصف</label><textarea class="f-d" rows="3" maxlength="400"></textarea></div>
+    ${isEdit?`<div class="fld"><label>الرابط</label><div class="row"><input class="f-u" type="url" dir="ltr"><button type="button" class="btn g f-f">↻ جلب من الرابط</button></div><div class="st f-st"></div></div>`:''}
+    <div class="fld"><label>الصورة</label><div class="row"><input class="f-i" type="url" dir="ltr" placeholder="https://..."><label class="btn g up">رفع<input type="file" accept="image/*" class="f-file" hidden></label><button type="button" class="btn g f-ix" title="إزالة الصورة">✕</button></div></div>
+    ${isEdit?`<div class="fld"><label>المتجر</label><select class="f-k"><option value="apps">متجر التطبيقات</option><option value="games">متجر الألعاب</option></select></div>`:''}
+    <div class="fld f-tw"><label>التبويب</label><select class="f-t"></select></div>
+    <div class="f-err"></div>
+  </div>`;
+  var q=s=>el.querySelector(s),n=q('.f-n'),d=q('.f-d'),u=q('.f-u'),im=q('.f-i'),ts=q('.f-t'),ks=q('.f-k'),err=q('.f-err');
+  n.value=it.name||'';d.value=it.desc||'';if(u)u.value=it.url||'';
+  function pv(){q('.f-img').src=st.img||st.icon||'';q('.f-img').style.visibility=st.img||st.icon?'visible':'hidden';
+    var p=q('.f-pwa');p.className='badge f-pwa '+(st.pwa?'ok':'no');p.textContent=st.pwa?'✓ قابل للتثبيت (PWA)':'✗ غير قابل للتثبيت';
+    im.value=/^data:/.test(st.img)?'':st.img;im.placeholder=/^data:/.test(st.img)?'صورة مرفوعة (أو ضع رابطًا هنا)':'https://...'}
+  pv();q('.f-img').onerror=function(){this.style.visibility='hidden'};
+  im.oninput=()=>{st.img=im.value.trim();pv()};
+  q('.f-ix').onclick=()=>{st.img='';pv()};
+  q('.f-file').onchange=e=>{var f=e.target.files[0];if(f)shrink(f,'card',v=>{st.img=v;pv()});e.target.value=''};
+  tabOptions(ts,st.tab);wireTabSelect(ts,()=>st.tab,v=>st.tab=v);
+  function tw(){q('.f-tw').hidden=st.kind!=='games'}tw();
+  if(ks){ks.value=k;ks.onchange=()=>{st.kind=ks.value;tw()}}
+  if(u){var fs=q('.f-st');
+    u.oninput=()=>{fs.className='f-st st no';fs.textContent=slug(u.value.trim())!==slug(it.url)?'⚠️ تغيير الرابط يغيّر معرّف '+KIND[k].the+'، ومن ثبّتها من المتجر قد يحتاج إلى تثبيتها من جديد.':''};
+    q('.f-f').onclick=async()=>{var v=u.value.trim();if(!okUrl(v)){fs.className='f-st st no';fs.textContent='الرابط يجب أن يبدأ بـ https://';return}
+      fs.className='f-st st';fs.textContent='جارٍ الجلب...';
+      try{var m=await meta(v);st.img=m.image||st.img;st.icon=m.icon||st.icon;st.pwa=!!m.pwa;pv();
+        fs.className='f-st st ok';fs.textContent='';var s=document.createElement('div');s.className='sug';s.append('✓ حُدّثت الصورة وحالة التثبيت.');
+        [['title',n,'العنوان'],['description',d,'الوصف']].forEach(a=>{if(m[a[0]]&&m[a[0]]!==a[1].value){var b=document.createElement('button');b.type='button';b.className='btn g';
+          b.textContent='استخدم '+a[2]+' من الموقع';b.title=m[a[0]];b.onclick=()=>{a[1].value=m[a[0]];b.remove()};s.appendChild(b)}});fs.appendChild(s)}
+      catch(e){fs.className='f-st st no';fs.textContent='تعذر جلب الرابط. تأكد منه.'}}}
+  return {el,setMeta(m){st.img=m.image||'';st.icon=m.icon||'';st.pwa=!!m.pwa;n.value=m.title||'';d.value=m.description||'';pv()},
+    read(){err.textContent='';var name=n.value.trim(),url=u?u.value.trim():it.url;
+      var e=!name?'اكتب الاسم.':!okUrl(url)?'الرابط يجب أن يبدأ بـ https://':!okImg(st.img)?'رابط الصورة يجب أن يبدأ بـ http:// أو https://':'';
+      if(e){err.textContent=e;return null}
+      var o={name,desc:d.value.trim(),url,image:st.img,icon:st.icon,pwa:st.pwa};if(st.kind==='games')o.tab=st.tab;
+      return {kind:st.kind,item:o}},fail(t){err.textContent=t}}}
+/* هل الرابط مستخدم في القائمة؟ (except = رقم العنصر نفسه عند التعديل) */
+function dup(k,url,except){var id=slug(url);return D[k].findIndex((x,i)=>i!==except&&slug(x.url)===id)}
+
+function editItem(k,i,after){var orig=D[k][i],K=KIND[k],f=itemForm(k,orig,true);
+  dialog('تعديل '+K.the,f.el,[{label:'حفظ',fn(){var r=f.read();if(!r)return false;
+      if(dup(r.kind,r.item.url,r.kind===k?i:-1)>=0){f.fail('هذا الرابط موجود في '+KIND[r.kind].store+'.');return false}
+      if(r.kind===k){var o=Object.assign(orig,r.item);if(k==='apps')delete o.tab}
+      else{var o2=Object.assign({},orig,r.item);if(r.kind==='apps')delete o2.tab;D[k].splice(i,1);D[r.kind].unshift(o2);toast('نُقل «'+o2.name+'» إلى '+KIND[r.kind].store)}
+      save();after&&after()}},{label:'إلغاء',cls:'g'}])}
+
+/* ===== إضافة ===== */
+function vAdd(m,k){var K=KIND[k];
+  m.innerHTML=`<div class="ph"><h1>إضافة ${K.one}</h1><a class="btn g" href="#${k}">كل ${K.many}</a></div>
+  <div class="card"><div class="fld"><label>رابط ${K.the}</label><div class="row"><input id="u" type="url" dir="ltr" placeholder="${K.ph}"><button class="btn" id="go">جلب البيانات</button></div></div><div class="st" id="st"></div></div>
+  <div class="card" id="fc" hidden><div id="fw"></div><div class="row"><button class="btn" id="add">➕ إضافة إلى ${K.store}</button><button class="btn g" id="cn">إلغاء</button></div></div>`;
+  var u=$('u'),st=$('st'),f=null,url='';u.focus();
+  function msg(c,t){st.className='st '+c;st.textContent=t}
+  async function go(){url=u.value.trim();$('fc').hidden=true;if(!url)return;
+    if(!/^https?:\/\//i.test(url)){url='https://'+url;u.value=url}
+    if(!okUrl(url))return msg('no','الرابط يجب أن يبدأ بـ https://');
+    var dk=dup(k,url,-1);if(dk>=0)return msg('no','⚠️ هذا الرابط موجود في '+K.store+' باسم «'+D[k][dk].name+'».');
+    msg('','جارٍ الجلب...');f=itemForm(k,{url,tab:PARAMS.get('t')||''},false);$('fw').innerHTML='';$('fw').appendChild(f.el);
+    try{var x=await meta(url);f.setMeta(x);
+      var other=k==='games'?'apps':'games',dk2=dup(other,url,-1);
+      msg(x.pwa?'ok':'no',(x.pwa?'✓ قابل للتثبيت (manifest موجود)':'✗ لم يُعثر على manifest صالح، لن يعمل التثبيت حتى تضيفه')+(dk2>=0?' — ملاحظة: الرابط موجود أيضًا في '+KIND[other].store+'.':''))}
+    catch(e){msg('no','تعذر جلب البيانات من الرابط. يمكنك إدخالها يدويًا.')}
+    $('fc').hidden=false}
+  $('go').onclick=go;u.onkeydown=e=>{if(e.key==='Enter')go()};
+  $('cn').onclick=()=>{$('fc').hidden=true;u.value='';st.textContent='';u.focus()};
+  $('add').onclick=()=>{var r=f&&f.read();if(!r)return;var o=r.item,it=k==='games'?{name:o.name,desc:o.desc,tab:o.tab||'',url:o.url,image:o.image,icon:o.icon,pwa:o.pwa}:o;
+    D[k].unshift(it);save();$('fc').hidden=true;u.value='';msg('ok','');u.focus();
+    toast('أُضيف «'+it.name+'» في أعلى القائمة','عرض القائمة',()=>location.hash=k)}}
+
+/* ===== حقل صورة في الإعدادات (رفع أو رابط أو إزالة) ===== */
+function imgField(label,get,set,mode,hint){var w=document.createElement('div');w.className='fld';
+  var sz=mode==='logo'?'width:84px;height:84px':'width:160px;aspect-ratio:16/10;object-fit:cover';
+  w.innerHTML=`<label>${label}</label><div class="imgf"><img alt="" style="${sz}"><div class="f">
+    <input type="url" dir="ltr" placeholder="رابط صورة https://..."><div class="row" style="flex-wrap:wrap"><label class="btn g">⬆ رفع صورة<input type="file" accept="image/*" hidden></label><button type="button" class="btn g">إزالة</button>${hint?`<span class="muted st">${hint}</span>`:''}</div></div></div>`;
+  var img=w.querySelector('img'),fi=w.querySelector('[type=file]'),ui=w.querySelector('[type=url]');
+  function show(){var v=get()||'';img.src=v;img.style.display=v?"":"none";ui.value=/^data:/.test(v)?'':v}
+  fi.onchange=e=>{var f=e.target.files[0];if(f)shrink(f,mode,v=>{set(v);save();show()});fi.value=''};
+  ui.onchange=()=>{var v=ui.value.trim();if(!okImg(v)){toast('الرابط يجب أن يبدأ بـ http:// أو https://');show();return}set(v);save();show()};
+  w.querySelector('button.btn').onclick=()=>{set('');save();show()};show();return w}
+function textField(label,get,set,area,keep){var w=document.createElement('div');w.className='fld';w.innerHTML=`<label>${label}</label>`+(area?'<textarea rows="3"></textarea>':'<input>');
+  var i=w.lastChild;i.value=get()||'';i.onchange=()=>{var v=i.value.trim();if(!v&&keep){i.value=get();return}set(v);save()};return w}
+function settingsPage(m,title,intro,fields){m.innerHTML=`<div class="ph"><h1>${title}</h1></div><div class="card" id="sf"><div class="muted st">${intro}</div></div>`;
+  fields.forEach(f=>$('sf').appendChild(f));var n=document.createElement('div');n.className='muted st';n.textContent='تُحفظ التغييرات في المسودة تلقائيًا، وتظهر في المتجر بعد النشر.';$('sf').appendChild(n)}
+function vAppsSettings(m){var h=D.home;settingsPage(m,'إعدادات متجر التطبيقات','الصفحة الرئيسية للموقع (/): فيها بطاقة تدخل على متجر الألعاب، وتحتها كل التطبيقات.',[
+  textField('العنوان (يظهر في الصفحة وعند مشاركة الرابط)',()=>h.title,v=>h.title=v,0,1),
+  textField('الوصف',()=>h.desc,v=>h.desc=v,1),
+  imgField('الشعار (في أعلى الصفحة)',()=>h.logo,v=>h.logo=v,'logo'),
+  imgField('الصورة (في الصفحة وفي معاينة المشاركة)',()=>h.image,v=>h.image=v,'photo','يُفضّل 1200×630')])}
+function vGamesSettings(m){var s=D.site;settingsPage(m,'إعدادات متجر الألعاب','صفحة متجر الألعاب (/play).',[
+  textField('اسم المتجر',()=>s.name,v=>s.name=v,0,1),
+  textField('الوصف',()=>s.desc,v=>s.desc=v,1),
+  imgField('الشعار (يُستخدم أيضًا أيقونةً عند تثبيت المتجر)',()=>s.logo,v=>s.logo=v,'logo')]);
+  var a=document.createElement('a');a.href='#games-tabs';a.textContent='إدارة التبويبات ←';$('sf').appendChild(a)}
+
+/* ===== التبويبات ===== */
+function vTabs(m){var T=D.site.tabs;
+  m.innerHTML=`<div class="ph"><h1>التبويبات</h1></div><div class="muted">تظهر في متجر الألعاب لتصفية الألعاب. ترتيبها هنا هو ترتيبها في المتجر.</div>
+  <div class="card list" id="tl"></div>
+  <div class="card"><div class="row"><input id="tn" placeholder="اسم تبويب جديد"><button class="btn" id="ta">➕ إضافة</button></div></div>`;
+  function draw(){var cnt=t=>D.games.filter(g=>g.tab===t).length,none=D.games.filter(g=>!g.tab).length;
+    $('tl').innerHTML=(T.length?T.map((t,i)=>`<div class="tr" data-i="${i}"><input value="${esc(t)}" aria-label="اسم التبويب"><a class="muted" href="#games?t=${encodeURIComponent(t)}">${cnt(t)} لعبة</a>
+      <button class="ib" data-a="up" title="أعلى"${i?'':' disabled'}>▲</button><button class="ib" data-a="dn" title="أسفل"${i<T.length-1?'':' disabled'}>▼</button><button class="ib d" data-a="del" title="حذف">🗑️</button></div>`).join(''):'<div class="empty">لا توجد تبويبات.</div>')+
+      (none?`<div class="tr"><span class="muted" style="flex:1">بلا تبويب</span><a class="muted" href="#games?t=__none">${none} لعبة</a></div>`:'');
+    $('tl').querySelectorAll('.tr[data-i]').forEach(r=>{var i=+r.dataset.i,inp=r.querySelector('input');
+      inp.onchange=()=>{var o=T[i],v=inp.value.trim();if(!v||(v!==o&&T.includes(v))){inp.value=o;if(v)toast('يوجد تبويب بهذا الاسم');return}
+        D.games.forEach(g=>{if(g.tab===o)g.tab=v});T[i]=v;save();draw()}})}
+  $('tl').onclick=e=>{var b=e.target.closest('[data-a]');if(!b)return;var i=+b.closest('.tr').dataset.i,t=T[i],a=b.dataset.a;
+    if(a==='del'){var c=D.games.filter(g=>g.tab===t).length;if(!confirm('حذف التبويب «'+t+'»؟'+(c?' ستبقى ألعابه ('+c+') بلا تبويب.':'')))return;
+      D.games.forEach(g=>{if(g.tab===t)g.tab=''});T.splice(i,1)}
+    else{var j=a==='up'?i-1:i+1;T[i]=T[j];T[j]=t}save();draw()};
+  function add(){var v=$('tn').value.trim();if(!v)return;if(T.includes(v))return toast('يوجد تبويب بهذا الاسم');T.push(v);$('tn').value='';save();draw()}
+  $('ta').onclick=add;$('tn').onkeydown=e=>{if(e.key==='Enter')add()};draw()}
+
+/* ===== النشر ===== */
+function vPublish(m){var c=changes(),size=new Blob([JSON.stringify(D,null,2)]).size,pct=Math.min(100,Math.round(size/9000)),
+  ic={add:'+',del:'−',mod:'✎',ord:'↕',set:'⚙'};
+  m.innerHTML=`<div class="ph"><h1>النشر</h1></div>
+  <div class="card"><h2>التعديلات غير المنشورة (${c.length})</h2>
+    ${c.length?'<ul class="chg">'+c.map(x=>`<li><span class="k ${x.t}">${ic[x.t]}</span>${esc(x.s)}</li>`).join('')+'</ul>':'<div class="ok">✓ لا توجد تعديلات غير منشورة. كل ما تراه هنا منشور في المتجر.</div>'}
+    <div class="row" style="flex-wrap:wrap"><button class="btn" id="pub"${c.length||!LOADED?'':' disabled'}>🚀 نشر الآن</button>
+      <button class="btn g" id="rst"${c.length?'':' disabled'}>↺ تجاهل التعديلات</button></div>
+    <div class="st" id="ps"></div>
+    <div class="muted st">النشر يحدّث games.json في GitHub، ثم يعيد Vercel بناء الموقع وتظهر التعديلات خلال دقيقة تقريبًا.</div></div>
+  <div class="card"><h2>حجم ملف البيانات</h2><div class="meter"><i style="width:${pct}%;background:${pct>85?'var(--bad)':pct>65?'#dba617':'var(--ok)'}"></i></div>
+    <div class="muted st">${Math.round(size/1024)} KB من 879 KB المسموح بها${pct>65?' — الصور المرفوعة تُحفظ داخل الملف؛ استخدم روابط صور بدلها لتصغيره.':''}</div></div>`;
+  $('pub').onclick=async()=>{var s=$('ps'),b=$('pub');s.className='st';s.textContent='جارٍ النشر...';b.disabled=true;
+    try{var r=await fetch('/api/publish',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},H(CRED.u,CRED.p)),body:JSON.stringify(D)});
+      var j={};try{j=await r.json()}catch(e){}
+      if(r.status===401){location.reload();return}
+      if(r.ok){BASE=clone(D);try{localStorage.setItem(PKEY,JSON.stringify(D))}catch(e){}store();vPublish(m);badge();
+        $('ps').className='st ok';$('ps').textContent='✓ أُرسلت التعديلات إلى GitHub. سيعيد Vercel النشر وتظهر بعد دقيقة تقريبًا.'}
+      else{s.className='st no';s.textContent='تعذر النشر: '+(j.error||r.status);b.disabled=false}
+    }catch(e){s.className='st no';s.textContent='تعذر الاتصال بالخادم.';b.disabled=false}};
+  $('rst').onclick=async()=>{if(!confirm('سيتم تجاهل كل التعديلات غير المنشورة والرجوع إلى النسخة المنشورة. متابعة؟'))return;
+    try{var t=await (await fetch('games.json',{cache:'no-store'})).text();clearDraft();SH=hsh(t);D=norm(JSON.parse(t));BASE=clone(D);LOADED=true;
+      toast('تم تجاهل التعديلات');route()}catch(e){toast('تعذر تحميل النسخة المنشورة')}}}
+
+/* ===== الدخول والتشغيل ===== */
+async function login(u,p){try{var r=await fetch('/api/meta?check=1',{headers:H(u,p)});if(r.ok){CRED={u:u,p:p};return true}}catch(e){}CRED=null;return false}
+$('lg2').onclick=async()=>{$('le').textContent='';$('lg2').disabled=true;var ok=await login($('us').value.trim(),$('pw').value);$('lg2').disabled=false;
+  if(!ok){$('le').textContent='اسم المستخدم أو كلمة المرور غير صحيحة';return}
+  await READY;$('lock').hidden=true;$('app').hidden=false;route();
+  if(CONFLICT){var sv=CONFLICT;CONFLICT=null;
+    dialog('ملف المتجر تغيّر على الخادم','<p>لديك مسودة تعديلات غير منشورة في هذا المتصفح، لكن نسخة المتجر على الخادم تغيّرت منذ بدأتها (ربما نُشرت تعديلات من جهاز آخر).</p><p class="muted">إن أبقيت مسودتك ثم نشرتها فستحلّ محل التغييرات الموجودة على الخادم.</p>',
+      [{label:'الإبقاء على مسودتي',fn(){D=sv;save();route()}},{label:'تحميل نسخة الخادم',cls:'g',fn(){clearDraft();route()}}])}};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('lg2').onclick()};$('us').onkeydown=e=>{if(e.key==='Enter')$('pw').focus()};
+$('out').onclick=()=>{CRED=null;location.hash='';location.reload()};
+$('mnu').onclick=()=>document.body.classList.toggle('nav');$('ov').onclick=()=>document.body.classList.remove('nav');
+addEventListener('beforeunload',e=>{if(CRED&&changes().length){e.preventDefault();e.returnValue=''}});
 try{sessionStorage.clear()}catch(e){}
 addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 </script></body></html>
