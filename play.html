@@ -139,7 +139,7 @@ addEventListener('scroll',function(){   /* حدّان مختلفان (30 و10) �
   if(!hsm&&scrollY>30){hsm=true;hdr.classList.add('sm')}else if(hsm&&scrollY<10){hsm=false;hdr.classList.remove('sm')}
 },{passive:true});
 function render(){
-  var tabs=['الكل'].concat(D.site.tabs||[]);
+  var tabs=['الكل'].concat((D.site.tabs||[]).filter(t=>D.games.some(g=>g.tab===t)));   /* التبويب الفارغ لا يظهر، ويعود وحده عند إضافة لعبة إليه */
   var ch=document.getElementById('chips'),sl=ch.scrollLeft;ch.innerHTML='';
   tabs.forEach(a=>{var b=document.createElement('button');b.className='chip'+(a===cur?' on':'');b.textContent=a;b.onclick=()=>{cur=a;render()};ch.appendChild(b)});
   ch.scrollLeft=sl;   /* يبقى التمرير مكانه بعد إعادة البناء، ثم يظهر التبويب المحدد كاملًا */
