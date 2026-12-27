@@ -15,7 +15,7 @@ function art(g,cls,now){return g.image?'<img class="'+(cls||'')+'" src="'+T(g.im
 /* صورة تطبيق: شاشته في هاتف، أو أيقونته، أو شعار وقار */
 function face(a,now){var l=(now===1?'':' loading="lazy"')+' data-a="'+T(a.id)+'">';
  return a.shot?'<span class="phone"><img src="'+T(a.shot)+'" alt="" width="390" height="800"'+l+'</span>':a.icon?'<img class="only" src="'+T(a.icon)+'" alt="" width="150" height="150"'+l:'<img class="only bare" src="/img/wqar-white.webp" alt="">'}
-function bPlay(o){return'<a class="b play y" href="'+T(o.url)+'" '+(o.app?'data-app':'data-r="'+T(o.id)+'" data-f="store"')+' aria-label="تشغيل '+T(o.name)+'">'+I.play+'<span>تشغيل</span></a>'}
+function bPlay(o){var n=o.app?'فتح':'تشغيل';return'<a class="b play y" href="'+T(o.url)+'" '+(o.app?'data-app':'data-r="'+T(o.id)+'" data-f="store"')+' aria-label="'+n+' '+T(o.name)+'">'+(o.app?I.win:I.play)+'<span>'+n+'</span></a>'}
 /* فتح في نافذة أخرى: للألعاب وحدها (التطبيقات تفتح في موقعها أصلًا)، وأيقونة صغيرة دائمًا، فالأساس زر «تشغيل» */
 function bWin(o){return'<a class="b sec w ic" href="'+T(o.url)+'" target="_blank" rel="noopener" title="فتح في نافذة أخرى" aria-label="فتح '+T(o.name)+' في نافذة أخرى">'+I.win+'</a>'}
 /* الفوتر: الشعار يمينًا والمنصات يسارًا، وليوتيوب أيقونة واحدة تفتح نافذة القناتين. الروابط والأسماء من games.json (home) */
