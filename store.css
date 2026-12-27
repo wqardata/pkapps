@@ -1,4 +1,4 @@
-:root{color-scheme:light;--bg:#fff;--sf:#fff;--text:#0d2b31;--muted:#48646a;--soft:#e2eff0;--soft-t:#00596a;--line:#d5e4e5;--yellow:#edb900;--frame:#0b1214;--focus:#c98a00;--f:"Segoe UI",Tahoma,Arial,sans-serif;--h:Tajawal,var(--f)}
+:root{color-scheme:light;--bg:#fff;--sf:#fff;--text:#0d2b31;--muted:#48646a;--soft:#e2eff0;--soft-t:#00596a;--line:#d5e4e5;--yellow:#edb900;--frame:#0b1214;--focus:#c98a00;--f:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;--h:Cairo,"Segoe UI",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--f);overflow-x:clip;overflow-wrap:anywhere}
@@ -42,7 +42,7 @@ dialog::backdrop{background:rgba(3,22,28,.66)}
 dialog .x{position:sticky;top:14px;z-index:5;float:left;margin:14px 0 -60px 14px;background:var(--sf);color:var(--text);box-shadow:0 4px 14px rgba(0,20,26,.25)}
 .dt{padding:28px 32px 32px}
 .dt h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.35}
-.dt .kind{font-weight:700;color:var(--muted)}
+.dt .kind{font-family:var(--h);font-weight:700;color:var(--muted)}
 .dt .desc{text-wrap:pretty;margin-top:8px;font-size:18px;max-width:56ch}
 .dt .acts{margin-top:22px;flex-wrap:wrap}.dt .acts .b{padding-inline:18px}
 .dgame .art{position:relative;overflow:hidden;background:var(--c,#0a6fb5)}
@@ -65,7 +65,7 @@ dialog .x{position:sticky;top:14px;z-index:5;float:left;margin:14px 0 -60px 14px
 .noimg span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 @media(max-width:700px){
  .wrap{width:calc(100% - 32px)}
- .top{height:62px;gap:10px}.top nav a{padding:0 14px;background:rgba(0,30,40,.28);font-size:15px;max-width:42vw}
+ .top{height:62px;gap:10px}.top nav a{padding:0 12px;background:rgba(0,30,40,.28);font-size:15px;max-width:50vw}.top nav a[aria-current]{display:none}
  .ft{margin-top:44px}.ft .wrap{height:64px}
  .id{flex-direction:column;gap:6px;text-align:center}.id img{width:88px;height:88px}
  dialog{border-radius:26px}

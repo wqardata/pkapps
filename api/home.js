@@ -121,14 +121,14 @@ module.exports = (req, res) => {
 <meta name="twitter:image" content="${esc(ogImg)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700..900&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
 ${headImg ? `<link rel="icon" href="${esc(headImg)}">` : ''}
-<link rel="stylesheet" href="/store.css?v=4">
+<link rel="stylesheet" href="/store.css?v=5">
 <style>${CSS}</style>
 </head>
 <body>
 ${page(d)}
-<script src="/store.js?v=4"></script>
+<script src="/store.js?v=5"></script>
 <script>S.start({games:[],apps:${JSON.stringify(d.apps).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '')}})</script>
 </body>
 </html>`;
