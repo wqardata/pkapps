@@ -3,7 +3,7 @@
 // تعمل بلا إنترنت فقط إن كان لكل منها service worker خاص بها.
 // عند أي تعديل على store.css أو store.js أو صورة في /img أو منطق التخزين ارفع رقم VERSION ليُحذف الكاش القديم،
 // ومعه الرقم نفسه في ?v= داخل play.html وapi/home.js.
-const VERSION = 'v6';
+const VERSION = 'v7';
 const MAIN = 'pk-main-' + VERSION;   // صفحات المتجر وملفاتها وصورها + /api/list|manifest|icon|logo|pic
 const CROSS = 'pk-cross-' + VERSION; // صور وخطوط وأنماط من نطاقات أخرى (صور الألعاب، Google Fonts)
 const MAX_CROSS = 50;                // أقصى عدد عناصر في كاش النطاقات الأخرى (كروم يحسب كل استجابة opaque ≈ 7MB من المساحة)

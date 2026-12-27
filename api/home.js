@@ -122,12 +122,12 @@ module.exports = (req, res) => {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700..900&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
 ${headImg ? `<link rel="icon" href="${esc(headImg)}">` : ''}
-<link rel="stylesheet" href="/store.css?v=6">
+<link rel="stylesheet" href="/store.css?v=7">
 <style>${CSS}</style>
 </head>
 <body>
 ${page(d)}
-<script src="/store.js?v=6"></script>
+<script src="/store.js?v=7"></script>
 <script>S.start({games:[],apps:${JSON.stringify(d.apps).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '')}})</script>
 </body>
 </html>`;

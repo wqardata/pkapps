@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700..900&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
-<link rel="stylesheet" href="/store.css?v=6">
+<link rel="stylesheet" href="/store.css?v=7">
 <style>
 /* قبل وصول البيانات: مكان كل شيء محجوز فلا تقفز الصفحة */
 #w:not(:empty){display:contents} /* فتبقى الترويسة ثابتة على طول الصفحة لا داخل هذا الجزء وحده */
@@ -32,7 +32,6 @@
 @media(max-width:1024px){#w:empty{height:496px}}@media(max-width:820px){#w:empty{height:439px}}
 @media(max-width:700px){#w:empty{height:min(160vw,785px)}.tabs>div:empty{height:70px}}
 .strip{height:var(--top);background:var(--brand)}
-.top .sq{background:rgba(0,30,40,.28);color:#fff}
 /* سماوي إعلان الألعاب نفسه */
 .sky{background:linear-gradient(225deg,#3cc6ea,#23bde5 55%);color:#04222b}
 .he{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:40px;padding:34px 0 92px}.he.solo{grid-template-columns:1fr}
@@ -74,7 +73,7 @@
 </style></head><body>
 <div id="w"></div><div class="tabs" id="tb" role="group" aria-label="أنواع الألعاب"><div></div></div><main><h2 class="vh">الألعاب</h2><ul class="toys wrap" id="g"></ul></main>
 <footer class="ft"><div class="wrap"><a href="/" aria-label="الرئيسية"><img src="/img/wqar-white.webp" alt="وقار" loading="lazy"></a></div></footer>
-<script src="/store.js?v=6"></script>
+<script src="/store.js?v=7"></script>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},T=S.T,I=S.I,cur='';
 function go(D){var G=D.games,
@@ -96,7 +95,7 @@ function go(D){var G=D.games,
  tabs();draw();S.start({games:G,apps:[]});
 
  /* تثبيت المتجر: المنطق نفسه في المتجر الحالي (الزر لغير المثبّت، والنافذة بعد ثانيتين مرة في الجلسة، والخطوات إن لم يدعم المتصفح) */
- var t2=false,done=false,ib=$('inst'),ov=document.createElement('dialog');ov.id='ov';ov.setAttribute('aria-labelledby','ovh');
+ var t2=false,done=false,ib=document.querySelector('.ins'),ov=document.createElement('dialog');ov.id='ov';ov.setAttribute('aria-labelledby','ovh');
  ov.innerHTML='<button class="sq x" type="button" aria-label="إغلاق">'+I.x+'</button>'+(D.site.logo?'<img class="lg" src="'+T(D.site.logo)+'" alt="" width="104" height="104">':'')+'<h2 id="ovh">'+T(D.site.name)+'</h2><button class="b y" type="button">'+I.inst+'<span>تثبيت</span></button>';document.body.appendChild(ov);
  try{done=sessionStorage.getItem('pk_ov_x')==='1'}catch(e){}
  function how(){return S.INAPP?'أنت تفتح الصفحة داخل متصفح تطبيق آخر (مثل واتساب أو فيسبوك) ولا يدعم التثبيت. افتح هذا الرابط في Chrome أو Safari ثم اضغط «تثبيت».':S.IOS?'في iPhone / iPad: اضغط زر المشاركة (المربع والسهم) في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».':'اضغط قائمة المتصفح (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وإن كان المتجر مثبّتًا لديك فافتحه من الشاشة الرئيسية.'}
@@ -104,14 +103,13 @@ function go(D){var G=D.games,
  ov.addEventListener('close',function(){done=true;try{sessionStorage.setItem('pk_ov_x','1')}catch(e){}});
  async function inst(){if(!evp){S.toast(how(),10000);return}var ev=evp;evp=null;try{ev.prompt();await ev.userChoice}catch(e){}if(ov.open)ov.close()}
  ov.onclick=function(e){if(e.target===ov||e.target.closest('.x'))ov.close();else if(e.target.closest('.y'))inst()};
- ib.hidden=!!S.standalone;ib.onclick=inst;
- /* «تثبيت المتجر» من القائمة: يفتح النافذة نفسها، ومن الرئيسية يأتي بالرابط /play?install */
+ /* زر «تثبيت المتجر» في الترويسة: يثبّت مباشرة إن سمح المتصفح، وإلا فتح النافذة. ومن الرئيسية يأتي بالرابط /play?install */
  function ask(){if(!S.standalone&&!ov.open)ov.showModal()}
- document.querySelector('.ins').onclick=function(e){e.preventDefault();ask()};
+ S.ins(evp?0:undefined);ib.onclick=function(e){e.preventDefault();if(evp)inst();else ask()};
  if(/^\?install\b/.test(location.search)){history.replaceState(null,'','/play'+location.hash);ask()}
  setTimeout(function(){t2=true;if(evp||S.IOS||S.INAPP)show()},2000);
- ready=function(){if(t2)show()};
- addEventListener('appinstalled',function(){evp=null;ib.hidden=true;S.installed=true;if(ov.open)ov.close()});
+ ready=function(){S.ins(0);if(t2)show()};
+ addEventListener('appinstalled',function(){evp=null;S.ins(1);if(ov.open)ov.close()});
 }
 /* حدث التثبيت قد يسبق وصول البيانات، فنلتقطه من البداية */
 var evp=null,ready=function(){};

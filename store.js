@@ -17,10 +17,10 @@ function face(a,now){var l=(now===1?'':' loading="lazy"')+' data-a="'+T(a.id)+'"
  return a.shot?'<span class="phone"><img src="'+T(a.shot)+'" alt="" width="390" height="800"'+l+'</span>':a.icon?'<img class="only" src="'+T(a.icon)+'" alt="" width="150" height="150"'+l:'<img class="only bare" src="/img/wqar-white.webp" alt="">'}
 function bPlay(o){var n=o.app?'فتح':'تشغيل';return'<a class="b play y" href="'+T(o.url)+'" '+(o.app?'data-app':'data-r="'+T(o.id)+'" data-f="store"')+' aria-label="'+n+' '+T(o.name)+'">'+(o.app?I.win:I.play)+'<span>'+n+'</span></a>'}
 /* الترويسة. على الحاسوب رابطان ظاهران، وعلى الجوال زر قائمة كما في وقار. cur: الصفحة الحالية */
-function head(d,cur){var one=function(u,n,i){return'<a href="'+u+'"'+(u===cur?' aria-current="page"':'')+'>'+i+n+'</a>'},ins=cur==='/play'?'<button class="sq" id="inst" type="button" hidden title="تثبيت المتجر" aria-label="تثبيت المتجر">'+I.inst+'</button>':'';
+function head(d,cur){var one=function(u,n,i){return'<a href="'+u+'"'+(u===cur?' aria-current="page"':'')+'>'+i+n+'</a>'},ins='<a class="ins" href="/play?install" hidden>'+I.inst+'<span>تثبيت المتجر</span></a>';
  return'<header class="hdr"><div class="wrap top"><a class="wl" href="/" aria-label="'+T(d.home.title)+'"><img src="/img/wqar-white.webp" alt=""></a>'+ins+
  '<button class="mb" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>'+
- '<nav id="nav" aria-label="أقسام المتجر">'+one('/','تطبيقات','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>')+one('/play',T(d.site.name),'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8a5 5 0 0 1 4.900 4l.8 4.200a2.600 2.600 0 0 1-4.700 1.900L15.500 15h-7L7 17.100a2.600 2.600 0 0 1-4.700-1.900L3.100 11A5 5 0 0 1 8 7zM8.500 9.500v3M7 11h3M15 11h.01M17 11h.01"/></svg>')+'<a class="ins" href="/play?install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>تثبيت المتجر</a></nav></div></header>'}
+ '<nav id="nav" aria-label="أقسام المتجر">'+one('/','تطبيقات','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>')+one('/play',T(d.site.name),'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8a5 5 0 0 1 4.900 4l.8 4.200a2.600 2.600 0 0 1-4.700 1.900L15.500 15h-7L7 17.100a2.600 2.600 0 0 1-4.700-1.900L3.100 11A5 5 0 0 1 8 7zM8.500 9.500v3M7 11h3M15 11h.01M17 11h.01"/></svg>')+'</nav></div></header>'}
 /* الفوتر: الشعار يمينًا والمنصات يسارًا، وليوتيوب أيقونة واحدة تفتح نافذة القناتين. الروابط والأسماء من games.json (home) */
 var P={yt:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.070 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',tg:'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z',x:'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'};
 function pi(k){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>'}
@@ -41,6 +41,10 @@ var D={games:[],apps:[]},T=S.T,I=S.I,UA=navigator.userAgent||'',
  INAPP=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|Telegram|WhatsApp|; wv\)/i.test(UA),
  standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 S.IOS=IOS;S.INAPP=INAPP;S.standalone=standalone;
+/* زر «تثبيت المتجر» بجانب القائمة: يختفي لمن ثبّت، ويعود إن عرض المتصفح التثبيت من جديد (أي أن المتجر حُذف). set: 1 ثُبّت، 0 غير مثبّت */
+S.ins=function(set){var k='pk_ins',on=false,b=document.querySelector('.ins');try{if(standalone||set===1)localStorage.setItem(k,'1');else if(set===0)localStorage.removeItem(k);on=localStorage.getItem(k)==='1'}catch(e){}
+ if(b)b.hidden=!!standalone||set===1||on};
+S.ins();
 function find(L,id){return(L||[]).filter(function(o){return o.id===id})[0]}
 
 /* صورة لم تُحمَّل: الغلاف يصير اسم اللعبة، والشاشة أيقونة، والأيقونة شعارًا، فلا يبقى إطار فارغ */
@@ -91,9 +95,8 @@ addEventListener('pageshow',function(){document.documentElement.classList.remove
 /* الترويسة الزجاجية بعد النزول */
 var root=document.documentElement,scr=function(){root.classList.toggle('scr',scrollY>10)};
 addEventListener('scroll',scr,{passive:true});addEventListener('pageshow',scr);scr();
-/* قائمة الجوال: تُغلق بالضغط خارجها أو Esc. ورابط التثبيت يختفي لمن فتح المتجر المثبّت */
-function menu(on){var b=document.querySelector('.mb');if(b&&(b.getAttribute('aria-expanded')==='true')!==on){b.setAttribute('aria-expanded',on);
- if(on)document.querySelector('.ins').hidden=!!standalone||S.installed===true}}
+/* قائمة الجوال: تُغلق بالضغط خارجها أو Esc */
+function menu(on){var b=document.querySelector('.mb');if(b&&(b.getAttribute('aria-expanded')==='true')!==on){b.setAttribute('aria-expanded',on)}}
 document.addEventListener('click',function(e){var b=e.target.closest('.mb'),c=e.target.closest('#nav a[aria-current]');
  if(c&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();scrollTo({top:0})}
  menu(!!b&&b.getAttribute('aria-expanded')!=='true')});
