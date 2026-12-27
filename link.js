@@ -4,6 +4,8 @@
    المخفي (hide) والمحذوف من المتجر وحده (off) يُحفظان في parked بكل بياناتهما ومكانهما (at)، فلا تعرضهما الصفحات. */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.LINK = make(); })(this, function () {
   'use strict';
+  /* أيقونات الفوتر ما لم تُحدَّد في home من اللوحة. الخانة الفارغة تُخفي أيقونتها */
+  var SOCIAL = { yt1n: 'وقار للمعرفة', yt1u: 'https://www.youtube.com/@wqargroup', yt2n: 'رواق العلم', yt2u: 'https://www.youtube.com/@edu.wqargroup', tg: 'https://t.me/wqargroup', x: 'https://x.com/wqargroup' };
   var KINDS = ['games', 'apps'], TEXT = ['name', 'desc', 'tab', 'url', 'image', 'icon'], FLAGS = ['pwa', 'hide', 'off'];
   var FIELDS = TEXT.concat(FLAGS);
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); }, same = function (a, b) { return JSON.stringify(a) === JSON.stringify(b); };
@@ -122,5 +124,5 @@
     return done(B);
   }
 
-  return { KINDS: KINDS, FIELDS: FIELDS, clone: clone, same: same, slug: slug, key: key, clip: clip, okId: okId, newId: newId, get: get, set: set, at: at, stamp: stamp, all: all, find: find, prep: prep, done: done, place: place, drop: drop, bury: bury, merge3: merge3, looseBase: looseBase };
+  return { SOCIAL: SOCIAL, KINDS: KINDS, FIELDS: FIELDS, clone: clone, same: same, slug: slug, key: key, clip: clip, okId: okId, newId: newId, get: get, set: set, at: at, stamp: stamp, all: all, find: find, prep: prep, done: done, place: place, drop: drop, bury: bury, merge3: merge3, looseBase: looseBase };
 });

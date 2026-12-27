@@ -179,7 +179,7 @@ var KIND={
 var clone=o=>JSON.parse(JSON.stringify(o)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 var esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function norm(d){d=clone(d||{});if(Array.isArray(d))d={games:d};
-  d.site=Object.assign(clone(DEF.site),d.site||{});d.home=Object.assign(clone(DEF.home),d.home||{});
+  d.site=Object.assign(clone(DEF.site),d.site||{});d.home=Object.assign(clone(DEF.home),LINK.SOCIAL,d.home||{});
   if(!Array.isArray(d.site.tabs))d.site.tabs=[];d.games=Array.isArray(d.games)?d.games:[];d.apps=Array.isArray(d.apps)?d.apps:[];
   d.games.forEach(g=>{if(!g.tab&&g.age){g.tab=g.age;if(!d.site.tabs.includes(g.tab))d.site.tabs.push(g.tab)}});return LINK.prep(d)}
 /* نسخة مطابقة من slug في api/_net.js وplay.html وgame.html وsw.js */
@@ -236,7 +236,7 @@ function mark(k,x){if(!WQ||!LINK.find(BASE,k,x.wid))return '';var b=WQ.has(k+':'
 /* ===== حساب التعديلات غير المنشورة ===== */
 function changes(){var c=[],a=BASE,b=D;
   [['home','title','عنوان متجر التطبيقات'],['home','desc','وصف متجر التطبيقات'],['home','logo','شعار متجر التطبيقات'],['home','image','صورة متجر التطبيقات'],
-   ['site','name','اسم متجر الألعاب'],['site','desc','وصف متجر الألعاب'],['site','logo','شعار متجر الألعاب']]
+   ['site','name','اسم متجر الألعاب'],['site','desc','وصف متجر الألعاب'],['site','logo','شعار متجر الألعاب']].concat(SOC.map(f=>['home',f[0],f[1]]))
    .forEach(f=>{if((a[f[0]][f[1]]||'')!==(b[f[0]][f[1]]||''))c.push({t:'set',s:'تغيّر '+f[2]})});
   if(!same(a.site.tabs,b.site.tabs))c.push({t:'set',s:'تغيّرت الأنواع'});
   ['apps','games'].forEach(k=>{var K=KIND[k],A=LINK.all(a,k),B=LINK.all(b,k),fb=(l,i)=>l.find(x=>x.wid===i);
@@ -461,11 +461,16 @@ function textField(label,get,set,area,keep){var w=document.createElement('div');
   var i=w.lastChild;i.value=get()||'';i.onchange=()=>{var v=i.value.trim();if(!v&&keep){i.value=get();return}set(v);save()};return w}
 function settingsPage(m,title,intro,fields){m.innerHTML=`<div class="ph"><h1>${title}</h1></div><div class="card" id="sf"><div class="muted st">${intro}</div></div>`;
   fields.forEach(f=>$('sf').appendChild(f));var n=document.createElement('div');n.className='muted st';n.textContent='تُحفظ التغييرات في المسودة تلقائيًا، وتظهر في المتجر بعد النشر.';$('sf').appendChild(n)}
+/* منصات الفوتر: خانة الرابط الفارغة تُخفي الأيقونة */
+var SOC=[['yt1n','اسم قناة يوتيوب الأولى'],['yt1u','رابط قناة يوتيوب الأولى'],['yt2n','اسم قناة يوتيوب الثانية'],['yt2u','رابط قناة يوتيوب الثانية'],['tg','رابط تليجرام'],['x','رابط إكس']];
+function socField(f){var url=/u$|^tg$|^x$/.test(f[0]),w=textField(f[1],()=>D.home[f[0]],v=>D.home[f[0]]=v),i=w.lastChild,ok=i.onchange;
+  if(url){i.type='url';i.dir='ltr';i.onchange=()=>{var v=i.value.trim();if(v&&!okUrl(v)){toast('الرابط يجب أن يبدأ بـ https://');i.value=D.home[f[0]]||'';return}ok()}}return w}
+function socNote(){var n=document.createElement('div');n.className='muted st';n.textContent='أيقونات أسفل المتجر. الرابط الفارغ يُخفي أيقونته، وقناتا يوتيوب تظهران في نافذة واحدة.';return n}
 function vAppsSettings(m){var h=D.home;settingsPage(m,'إعدادات متجر التطبيقات','الصفحة الرئيسية للموقع (/): فيها بطاقة تدخل على متجر الألعاب، وتحتها كل التطبيقات.',[
   textField('العنوان (يظهر في الصفحة وعند مشاركة الرابط)',()=>h.title,v=>h.title=v,0,1),
   textField('الوصف',()=>h.desc,v=>h.desc=v,1),
   imgField('الشعار (في أعلى الصفحة)',()=>h.logo,v=>h.logo=v,'logo'),
-  imgField('الصورة (في الصفحة وفي معاينة المشاركة)',()=>h.image,v=>h.image=v,'photo','يُفضّل 1200×630')])}
+  imgField('الصورة (في الصفحة وفي معاينة المشاركة)',()=>h.image,v=>h.image=v,'photo','يُفضّل 1200×630'),socNote()].concat(SOC.map(socField)))}
 function vGamesSettings(m){var s=D.site;settingsPage(m,'إعدادات متجر الألعاب','صفحة متجر الألعاب (/play).',[
   textField('اسم المتجر',()=>s.name,v=>s.name=v,0,1),
   textField('الوصف',()=>s.desc,v=>s.desc=v,1),

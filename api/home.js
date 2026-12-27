@@ -1,15 +1,14 @@
 // GET /  (عبر rewrite في vercel.json) -> الصفحة الرئيسية: واجهة المتجر، والتطبيق المختار، وبقية التطبيقات، ثم مدخل متجر الألعاب /play.
 // النصوص والعناصر كلها من games.json عبر _store.js. والتنسيق المشترك في store.css، والأزرار وصفحة التفاصيل في store.js
 const store = require('./_store');
-const { T, art, face, bPlay, bWin } = require('../store.js');
+const { T, art, face, bPlay, bWin, foot } = require('../store.js');
 const { ver } = store;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const CSS = `
-/* الواجهة: لغة وقار نفسها بشعار المتجر واسمه */
-.hero{position:relative;overflow:hidden;background:linear-gradient(225deg,#006d49,#006b8c);color:#fff}
+/* الواجهة: بلون المتجر وشعاره واسمه، والترويسة الشفافة فوقها */
+.hero{position:relative;overflow:hidden;padding-top:var(--top);background:var(--brand);color:#fff}
 .hero .bg{position:absolute;right:30%;top:-10px;width:600px;opacity:.06}
-.hero .top{position:relative}
 .he{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding:22px 0 118px}
 .he.solo{grid-template-columns:1fr}.he.solo .fan{display:none}
 .id h1{font-size:3.3rem;font-weight:700;line-height:1.25}.id p{font-size:1.25rem;line-height:1.6;opacity:.94;text-wrap:balance}
@@ -73,14 +72,15 @@ const page = (d) => {
   // أغلفة الألعاب: الأحدث أولًا، وما لا صورة له يتأخر. صفوف كاملة من ثلاثة
   const w = games.length < 3 ? games.length : Math.min(9, games.length - games.length % 3);
   const wall = games.slice().sort((a, b) => !a.image - !b.image).slice(0, w);
-  return `<div class="hero"><img class="bg" src="/img/wqar-white.webp" alt=""><header class="wrap top"><span class="wl"><img src="/img/wqar-white.webp" alt="وقار"></span><nav aria-label="أقسام المتجر"><a href="/" aria-current="page">تطبيقات</a><a href="/play">${T(site.name)}</a></nav></header>
+  return `<header class="hdr"><div class="wrap top"><a class="wl" href="/" aria-label="${T(home.title)}"><img src="/img/wqar-white.webp" alt=""></a><nav aria-label="أقسام المتجر"><a href="/" aria-current="page">تطبيقات</a><a href="/play">${T(site.name)}</a></nav></div></header>
+<div class="hero"><img class="bg" src="/img/wqar-white.webp" alt="">
 <div class="wrap he${fan.length ? '' : ' solo'}"><div class="id">${home.logo ? `<img src="${T(home.logo)}" alt="" width="128" height="128">` : ''}<div><h1>${T(home.title)}</h1>${home.desc ? `<p>${T(home.desc)}</p>` : ''}</div></div><div class="fan" aria-hidden="true">${fan.map((a) => face(a, 1)).join('')}</div></div></div>
 <main class="wrap">
 ${f ? `<div class="feat"><button class="o" type="button" data-d="${T(f.id)}">${f.icon ? `<img class="ic0" src="${T(f.icon)}" alt="" width="76" height="76">` : ''}<span><b>${T(f.name)}</b>${f.desc ? `<span>${T(f.desc)}</span>` : ''}<span class="vh"> تفاصيل</span></span></button><div class="acts">${bPlay(f)}${bWin(f, 1)}</div></div>` : ''}
 ${n ? `<div class="hd"><h2>تطبيقات</h2></div><div class="grid n${n} r${n % 3}${n % 2 ? ' odd' : ''}">${rest.map(card).join('\n')}</div>` : ''}
 ${w ? `<a class="door" href="/play"><div class="tx">${site.logo ? `<img class="lg" src="${T(site.logo)}" alt="" width="112" height="112" loading="lazy">` : ''}<h2 class="clamp">${T(site.name)}</h2>${site.desc ? `<p class="clamp">${T(site.desc)}</p>` : ''}<span class="b y">دخول</span></div><div class="wall w${w}" aria-hidden="true">${wall.map((g) => art(g)).join('')}</div></a>` : ''}
 </main>
-<footer class="ft"><div class="wrap"><img src="/img/wqar-white.webp" alt="وقار" loading="lazy"></div></footer>`;
+<footer class="ft">${foot(d)}</footer>`;
 };
 
 module.exports = (req, res) => {
@@ -106,7 +106,7 @@ module.exports = (req, res) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#006c66">
+<meta name="theme-color" content="#0c3a68">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(title)}">
 <meta property="og:locale" content="ar_AR">
@@ -123,12 +123,12 @@ module.exports = (req, res) => {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700..900&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
 ${headImg ? `<link rel="icon" href="${esc(headImg)}">` : ''}
-<link rel="stylesheet" href="/store.css?v=5">
+<link rel="stylesheet" href="/store.css?v=6">
 <style>${CSS}</style>
 </head>
 <body>
 ${page(d)}
-<script src="/store.js?v=5"></script>
+<script src="/store.js?v=6"></script>
 <script>S.start({games:[],apps:${JSON.stringify(d.apps).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '')}})</script>
 </body>
 </html>`;

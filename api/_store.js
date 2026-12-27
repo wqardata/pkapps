@@ -2,6 +2,7 @@
 // تستعمله الصفحة الرئيسية (api/home.js) ومتجر الألعاب (عبر api/list.js).
 const crypto = require('crypto');
 const { slug } = require('./_net');
+const { SOCIAL } = require('../link.js');
 const ver = (v) => crypto.createHash('md5').update(String(v || '')).digest('hex').slice(0, 8);
 const str = (v) => (typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '');
 const link = (u) => { try { return /^https?:$/.test(new URL(str(u)).protocol) ? str(u) : ''; } catch (e) { return ''; } };
@@ -58,6 +59,13 @@ function items(L) {
   }).map((o) => ({ o, t: time(o.added) })).sort((a, b) => b.t - a.t).map((x) => x.o);
 }
 
+// منصات الفوتر: ما في اللوحة، وإلا الافتراضي (link.js)
+function social(h) {
+  const v = (k) => str(h[k] == null ? SOCIAL[k] : h[k]);
+  const yt = [['yt1n', 'yt1u'], ['yt2n', 'yt2u']].map(([n, u]) => ({ name: v(n) || 'يوتيوب', url: link(v(u)) })).filter((y) => y.url);
+  return { yt, tg: link(v('tg')), x: link(v('x')) };
+}
+
 module.exports = (d) => {
   if (Array.isArray(d)) d = { games: d };
   d = d || {};
@@ -73,7 +81,7 @@ module.exports = (d) => {
   const name = str(site.name) || 'ألعاب الصغار';
   return {
     site: { name, desc: str(site.desc), logo: logo(site.logo), tabs: tabs.filter((t) => games.some((g) => g.tab === t)), featured: str(site.featured) },
-    home: { title: str(home.title) || name, desc: str(home.desc) || str(site.desc), logo: logo(home.logo, 'homelogo') || logo(site.logo) },
+    home: { title: str(home.title) || name, desc: str(home.desc) || str(site.desc), logo: logo(home.logo, 'homelogo') || logo(site.logo), social: social(home) },
     games, apps
   };
 };

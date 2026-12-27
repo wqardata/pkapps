@@ -1,6 +1,7 @@
-:root{color-scheme:light;--bg:#fff;--sf:#fff;--text:#0d2b31;--muted:#48646a;--soft:#e2eff0;--soft-t:#00596a;--line:#d5e4e5;--yellow:#edb900;--frame:#0b1214;--focus:#c98a00;--f:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;--h:Cairo,"Segoe UI",Tahoma,Arial,sans-serif}
+:root{--brand:linear-gradient(225deg,#0f4c7d,#0a2a52);--glass:13,56,99;--top:72px}
+:root{color-scheme:light;--bg:#fff;--sf:#fff;--text:#0d2b31;--muted:#48646a;--soft:#e3eef7;--soft-t:#0c4576;--line:#d5e4e5;--yellow:#edb900;--frame:#0b1214;--focus:#c98a00;--f:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;--h:Cairo,"Segoe UI",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--f);overflow-x:clip;overflow-wrap:anywhere}
 h1,h2,h3,b,.b,.tab,.top nav,.noimg{font-family:var(--h)}
 h1,h2,h3,p{margin:0}
@@ -11,9 +12,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{displ
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 
-/* الترويسة: مشتركة، بتدرج وقار */
-.strip{background:linear-gradient(225deg,#006d49,#006b8c);color:#fff}
-.top{display:flex;align-items:center;gap:12px;height:72px}
+/* الترويسة: مشتركة، بلون المتجر (--brand). ثابتة: في أعلى الصفحة شفافة فوق الواجهة، وبعد النزول (scr من store.js) زجاجية كما في وقار */
+.hdr{position:sticky;top:0;z-index:30;height:var(--top);margin-bottom:calc(var(--top)*-1);color:#fff;transition:background-color .3s ease,box-shadow .3s ease}
+.scr .hdr{background:rgba(var(--glass),.78);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 4px 18px rgba(0,0,0,.15)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.scr .hdr{background:rgba(var(--glass),.96)}}
+.top{display:flex;align-items:center;gap:12px;height:var(--top)}
 .top .wl{display:flex;align-items:center;min-width:44px;margin-inline-end:auto}.top .wl img{height:44px;width:auto}
 .top nav{display:flex;gap:4px;min-width:0}
 .top nav a{min-height:44px;max-width:220px;padding:0 16px;border-radius:14px;font-weight:700;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -21,7 +24,17 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{displ
 /* اسم الصفحة وشعارها */
 .id{display:flex;align-items:center;gap:22px;min-width:0}.id img{width:128px;height:128px;object-fit:contain;flex:none}.id>div{min-width:0}
 /* الفوتر */
-.ft{margin-top:72px;background:linear-gradient(225deg,#006d49,#006b8c)}.ft .wrap{height:72px;display:flex;align-items:center}.ft img{height:42px;width:auto}
+.ft{position:relative;z-index:6;margin-top:72px;background:var(--brand);color:#fff}.ft .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.ft img{height:42px;width:auto}
+/* أيقونات المنصات ونافذة قناتي يوتيوب: كما في وقار ورواق والإذاعة */
+.so{display:flex;align-items:center;gap:24px}.so svg{fill:currentColor;display:block}
+.so .i{position:relative;display:block;transition:opacity .2s}.so .i::before{content:"";position:absolute;inset:-10px -7px}.so .i:hover{opacity:.78}
+.ft :focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:6px}
+.so .yt svg{width:30px;height:30px}.so .tg svg{width:27px;height:27px}.so .x svg{width:23px;height:23px}
+.ytb{position:relative}
+.pop{position:absolute;bottom:48px;left:50%;width:max-content;max-width:calc(100vw - 16px);padding:6px;border-radius:14px;background:#fff;color:#0d2b31;box-shadow:0 12px 34px rgba(0,20,40,.35);transform:translateX(calc(-50% + var(--x,0px)))}
+.pop::after{content:"";position:absolute;left:calc(50% - var(--x,0px));bottom:-7px;width:16px;height:16px;margin-left:-8px;border-radius:0 0 4px 0;background:#fff;transform:rotate(45deg);pointer-events:none}
+.pop a{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 14px;white-space:nowrap}.pop a+a{border-top:1px solid #e3ecec}.pop a:hover{opacity:.8}.pop a:focus-visible{outline-color:rgb(var(--glass));outline-offset:-3px}
+.pop svg{width:24px;height:24px;flex:none;color:rgb(var(--glass))}.pop span{overflow:hidden;text-overflow:ellipsis}
 .sq{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;background:var(--soft);color:var(--soft-t);cursor:pointer}
 
 /* الأزرار */
@@ -65,8 +78,8 @@ dialog .x{position:sticky;top:14px;z-index:5;float:left;margin:14px 0 -60px 14px
 .noimg span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 @media(max-width:700px){
  .wrap{width:calc(100% - 32px)}
- .top{height:62px;gap:10px}.top nav a{padding:0 12px;background:rgba(0,30,40,.28);font-size:15px;max-width:50vw}.top nav a[aria-current]{display:none}
- .ft{margin-top:44px}.ft .wrap{height:64px}
+ :root{--top:62px}.top{gap:10px}.top nav a{padding:0 12px;background:rgba(0,30,40,.28);font-size:15px;max-width:50vw}.top nav a[aria-current]{display:none}
+ .ft{margin-top:44px}.ft .wrap{height:64px}.so{gap:15px}.so .yt svg{width:27px;height:27px}.so .tg svg{width:25px;height:25px}.so .x svg{width:21px;height:21px}.pop a{font-size:.875rem}
  .id{flex-direction:column;gap:6px;text-align:center}.id img{width:88px;height:88px}
  dialog{border-radius:26px}
  .dt{padding:22px 20px 26px}.more{padding:0 0 24px}.more h3{padding-inline:20px}

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ألعاب الصغار</title>
 <meta name="description" content="ثبّت اللعبة على جهازك بضغطة واحدة">
-<meta name="theme-color" content="#006c66">
+<meta name="theme-color" content="#0c3a68">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ألعاب الصغار">
 <meta property="og:locale" content="ar_AR">
@@ -23,16 +23,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700..900&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
-<link rel="stylesheet" href="/store.css?v=5">
+<link rel="stylesheet" href="/store.css?v=6">
 <style>
 :root{color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1a1e;--sf:#14292e;--text:#eaf5f5;--muted:#a5bfc3;--soft:#1d3a40;--soft-t:#c5edf0;--line:#25444a;--frame:#000;--focus:#ffd54a}}
 /* قبل وصول البيانات: مكان كل شيء محجوز فلا تقفز الصفحة */
-#w:empty{height:566px;background:linear-gradient(225deg,#006d49,#006b8c) 0 0/100% 72px no-repeat,linear-gradient(225deg,#3cc6ea,#23bde5 55%) 0 0/100% calc(100% - 42px) no-repeat}
+#w:not(:empty){display:contents} /* فتبقى الترويسة ثابتة على طول الصفحة لا داخل هذا الجزء وحده */
+#w:empty{height:566px;background:var(--brand) 0 0/100% 72px no-repeat,linear-gradient(225deg,#3cc6ea,#23bde5 55%) 0 0/100% calc(100% - 42px) no-repeat}
 #g:empty{min-height:100vh}.tabs>div:empty{height:80px}
 @media(max-width:1024px){#w:empty{height:496px}}@media(max-width:820px){#w:empty{height:439px}}
 @media(max-width:700px){#w:empty{height:min(160vw,785px)}.tabs>div:empty{height:70px}}
-.strip .sq{background:rgba(0,30,40,.28);color:#fff}
+.strip{height:var(--top);background:var(--brand)}
+.top .sq{background:rgba(0,30,40,.28);color:#fff}
 /* سماوي إعلان الألعاب نفسه */
 .sky{background:linear-gradient(225deg,#3cc6ea,#23bde5 55%);color:#04222b}
 .he{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:40px;padding:34px 0 92px}.he.solo{grid-template-columns:1fr}
@@ -43,7 +45,7 @@
 .today .t{flex:1;min-width:0;min-height:44px;padding:0;border:0;background:none;text-align:start;cursor:pointer}
 .today b{display:block;font-size:1.45rem;font-weight:700;line-height:1.45}.today .t span{color:var(--muted);font-size:1.05rem;line-height:1.6}
 /* الأنواع */
-.tabs{position:sticky;top:0;z-index:20;margin-top:34px;background:var(--bg)}
+.tabs{position:sticky;top:var(--top);z-index:20;margin-top:34px;background:var(--bg)}
 .tabs>div{display:flex;gap:10px;justify-content:safe center;overflow-x:auto;padding:12px 20px;scrollbar-width:none;scroll-padding:20px}.tabs>div::-webkit-scrollbar{display:none}
 .tab{flex:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 20px 6px 7px;border:0;border-radius:18px;background:var(--soft);color:var(--soft-t);font-weight:700;font-size:1.05rem;cursor:pointer}
 .tab img{width:72px;height:44px;object-fit:cover;border-radius:12px;order:2}.tab.all{padding-inline:26px}
@@ -73,15 +75,15 @@
 }
 </style></head><body>
 <div id="w"></div><div class="tabs" id="tb" role="group" aria-label="أنواع الألعاب"><div></div></div><main><h2 class="vh">الألعاب</h2><ul class="toys wrap" id="g"></ul></main>
-<footer class="ft"><div class="wrap"><img src="/img/wqar-white.webp" alt="وقار" loading="lazy"></div></footer>
-<script src="/store.js?v=5"></script>
+<footer class="ft"><div class="wrap"><a href="/" aria-label="الرئيسية"><img src="/img/wqar-white.webp" alt="وقار" loading="lazy"></a></div></footer>
+<script src="/store.js?v=6"></script>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},T=S.T,I=S.I,cur='';
 function go(D){var G=D.games,
  F=G[Math.floor(Date.now()/864e5)%(G.length||1)]; /* لعبة اليوم: تتغير كل يوم وحدها */
  document.title=D.site.name;
  if(D.site.logo){var fi=document.createElement('link');fi.rel='icon';fi.href=D.site.logo;document.head.appendChild(fi)}
- $('w').innerHTML='<div class="strip"><header class="wrap top"><a class="wl" href="/" aria-label="'+T(D.home.title)+'"><img src="/img/wqar-white.webp" alt=""></a><button class="sq" id="inst" type="button" hidden title="تثبيت المتجر" aria-label="تثبيت المتجر">'+I.inst+'</button><nav aria-label="أقسام المتجر"><a href="/">تطبيقات</a><a href="/play" aria-current="page">'+T(D.site.name)+'</a></nav></header></div>'+
+ $('w').innerHTML='<header class="hdr"><div class="wrap top"><a class="wl" href="/" aria-label="'+T(D.home.title)+'"><img src="/img/wqar-white.webp" alt=""></a><button class="sq" id="inst" type="button" hidden title="تثبيت المتجر" aria-label="تثبيت المتجر">'+I.inst+'</button><nav aria-label="أقسام المتجر"><a href="/">تطبيقات</a><a href="/play" aria-current="page">'+T(D.site.name)+'</a></nav></div></header><div class="strip"></div>'+
  '<section class="sky"><div class="wrap he'+(F?'':' solo')+'"><div class="id">'+(D.site.logo?'<img src="'+T(D.site.logo)+'" alt="" width="128" height="128">':'')+'<div><h1>'+T(D.site.name)+'</h1>'+(D.site.desc?'<p>'+T(D.site.desc)+'</p>':'')+'</div></div>'+
  (F?'<a class="stage" style="'+S.tc(F)+'" href="'+T(F.url)+'" data-r="'+T(F.id)+'" data-f="store" aria-label="تشغيل '+T(F.name)+'">'+S.art(F,'',1)+'</a>':'')+'</div></section>'+
  (F?'<div class="wrap"><div class="today"><button class="t" type="button" data-d="'+T(F.id)+'"><b>لعبة اليوم</b>'+(F.desc?'<span class="clamp">'+T(F.desc)+'</span>':'')+'<span class="vh"> تفاصيل '+T(F.name)+'</span></button><div class="acts">'+S.bPlay(F)+S.bWin(F)+'</div></div></div>':'');
@@ -89,9 +91,10 @@ function go(D){var G=D.games,
  function tabs(){if(G.length<2||TB.length<2){$('tb').hidden=true;$('g').style.paddingTop='34px';return}
   $('tb').firstChild.innerHTML='<button class="tab all" type="button" data-t="" aria-pressed="true">الكل</button>'+TB.map(function(t){var g=G.filter(function(x){return x.tab===t&&x.image})[0]||{};return'<button class="tab" type="button" data-t="'+T(t)+'" aria-pressed="false">'+T(t)+(g.image?'<img src="'+T(g.image)+'" alt="" width="72" height="44" loading="lazy" decoding="async">':'')+'</button>'}).join('');
   $('tb').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;cur=b.dataset.t;$('tb').querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw();
-   b.scrollIntoView({inline:'center',block:'nearest'});if($('tb').getBoundingClientRect().top<=0)$('g').scrollIntoView()}}
+   b.scrollIntoView({inline:'center',block:'nearest'});if($('tb').getBoundingClientRect().top<=$('tb').previousElementSibling.querySelector('.hdr').offsetHeight)$('g').scrollIntoView()}}
  function draw(){$('g').innerHTML=G.filter(function(g){return !cur||g.tab===cur}).map(function(g){return'<li class="toy" style="'+S.tc(g)+'"><a class="pic" href="'+T(g.url)+'" data-r="'+T(g.id)+'" data-f="store" aria-label="تشغيل '+T(g.name)+'">'+S.art(g)+'</a><div class="in"><button class="say" type="button" data-d="'+T(g.id)+'" aria-label="تفاصيل '+T(g.name)+'"><span class="clamp">'+T(g.desc||g.tab||g.name)+'</span></button><div class="acts">'+S.bPlay(g)+S.bWin(g)+'</div></div></li>'}).join('');
   if(!G.length)$('g').outerHTML='<p class="none">لا توجد ألعاب بعد.</p>'}
+ if(D.home.social)document.querySelector('.ft').innerHTML=S.foot(D);
  tabs();draw();S.start({games:G,apps:[]});
 
  /* تثبيت المتجر: المنطق نفسه في المتجر الحالي (الزر لغير المثبّت، والنافذة بعد ثانيتين مرة في الجلسة، والخطوات إن لم يدعم المتصفح) */
