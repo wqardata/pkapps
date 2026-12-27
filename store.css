@@ -1,0 +1,88 @@
+:root{color-scheme:light;--bg:#fff;--sf:#fff;--text:#0d2b31;--muted:#48646a;--soft:#e2eff0;--soft-t:#00596a;--line:#d5e4e5;--yellow:#edb900;--frame:#0b1214;--focus:#c98a00;--f:"Segoe UI",Tahoma,Arial,sans-serif;--h:Tajawal,var(--f)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--f);overflow-x:clip;overflow-wrap:anywhere}
+h1,h2,h3,b,.b,.tab,.top nav,.noimg{font-family:var(--h)}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+/* الترويسة: مشتركة، بتدرج وقار */
+.strip{background:linear-gradient(225deg,#006d49,#006b8c);color:#fff}
+.top{display:flex;align-items:center;gap:12px;height:72px}
+.top .wl{display:flex;align-items:center;min-width:44px;margin-inline-end:auto}.top .wl img{height:44px;width:auto}
+.top nav{display:flex;gap:4px;min-width:0}
+.top nav a{min-height:44px;max-width:220px;padding:0 16px;border-radius:14px;font-weight:700;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top nav a[aria-current]{background:rgba(0,30,40,.28)}.top nav a:not([aria-current]):hover{color:var(--yellow)}
+/* اسم الصفحة وشعارها */
+.id{display:flex;align-items:center;gap:22px;min-width:0}.id img{width:128px;height:128px;object-fit:contain;flex:none}.id>div{min-width:0}
+/* الفوتر */
+.ft{margin-top:72px;background:linear-gradient(225deg,#006d49,#006b8c)}.ft .wrap{height:72px;display:flex;align-items:center}.ft img{height:42px;width:auto}
+.sq{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;background:var(--soft);color:var(--soft-t);cursor:pointer}
+
+/* الأزرار */
+.acts{display:flex;gap:10px;align-items:center}
+.b{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 22px;border:0;border-radius:99px;font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer;transition:filter .15s,transform .1s}
+.b:hover{filter:brightness(1.08)}.b:active{transform:translateY(2px)}
+.b svg{flex:none}
+.b.sec{background:var(--soft);color:var(--soft-t)}
+.b.ic{width:48px;padding:0;flex:none;border-radius:14px}
+
+/* الجوال الواقف */
+.phone{border:7px solid var(--frame);border-radius:34px;background:var(--frame);overflow:hidden;box-shadow:0 24px 50px rgba(0,20,26,.38)}
+.phone img{width:100%;height:auto;aspect-ratio:390/800;object-fit:cover;object-position:top;border-radius:27px}
+
+/* صفحة التفاصيل */
+dialog{width:min(880px,100% - 24px);max-height:92vh;max-height:92dvh;padding:0;border:0;border-radius:32px;background:var(--sf);color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px rgba(0,20,26,.5)}
+dialog::backdrop{background:rgba(3,22,28,.66)}
+dialog .x{position:sticky;top:14px;z-index:5;float:left;margin:14px 0 -60px 14px;background:var(--sf);color:var(--text);box-shadow:0 4px 14px rgba(0,20,26,.25)}
+.dt{padding:28px 32px 32px}
+.dt h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.35}
+.dt .kind{font-weight:700;color:var(--muted)}
+.dt .desc{text-wrap:pretty;margin-top:8px;font-size:18px;max-width:56ch}
+.dt .acts{margin-top:22px;flex-wrap:wrap}.dt .acts .b{padding-inline:18px}
+.dgame .art{position:relative;overflow:hidden;background:var(--c,#0a6fb5)}
+.dgame .art .bl{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px)}
+.dgame .art .im{position:relative;width:min(640px,100%);height:auto;margin:auto;aspect-ratio:640/336;object-fit:cover}
+@media(min-width:701px){.dgame .art .im{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+.dgame .art .noimg{min-height:240px}
+.dapp{display:grid;grid-template-columns:1fr 340px;min-height:480px}
+.dapp .dt{align-self:center;padding:40px}
+.dapp .ico{border-radius:22%;width:76px;height:76px;object-fit:contain;margin-bottom:16px}
+.dapp .side{position:relative;overflow:hidden;background:linear-gradient(225deg,var(--c),color-mix(in srgb,var(--c) 62%,#00141a))}
+.dapp .side .phone{position:absolute;top:44px;left:50%;width:230px;translate:-50% 0;rotate:-7deg}.dapp .side .only{top:50%;translate:-50% -50%}
+.more{padding:0 32px 32px}.more h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.row button{padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--c)}
+.row button:nth-child(n+4){display:none}
+.row img{width:100%;height:auto;aspect-ratio:640/336;object-fit:cover}
+.row .noimg{aspect-ratio:640/336;font-size:16px;padding:8px}
+.noimg{display:grid;place-items:center;text-align:center;padding:24px;background:var(--c);color:var(--ct,#fff);font-weight:900;font-size:clamp(20px,3vw,34px);line-height:1.35}
+.noimg span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 32px)}
+ .top{height:62px;gap:10px}.top nav a{padding:0 14px;background:rgba(0,30,40,.28);font-size:15px;max-width:42vw}
+ .ft{margin-top:44px}.ft .wrap{height:64px}
+ .id{flex-direction:column;gap:6px;text-align:center}.id img{width:88px;height:88px}
+ dialog{border-radius:26px}
+ .dt{padding:22px 20px 26px}.more{padding:0 0 24px}.more h3{padding-inline:20px}
+ .dt .acts .play{flex:1 1 100%}.dt .acts .sec{flex:1 1 auto;padding:0 12px;font-size:15px}
+ .dapp{display:flex;flex-direction:column-reverse}.dapp .dt{align-self:stretch;padding:22px 20px 26px}
+ .dapp{min-height:0}.dapp .side{height:270px;flex:none}.dapp .side .phone{top:26px;width:190px}
+ .dapp .ico{width:60px;height:60px;margin-bottom:8px}
+ .row{display:flex;overflow-x:auto;padding:0 20px 6px;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
+ .row::-webkit-scrollbar{display:none}
+ .row button,.row button:nth-child(n+4){display:block;flex:0 0 62%;scroll-snap-align:start}
+}
+
+/* صورة التطبيق: هاتف مائل، أو أيقونته، أو شعار وقار */
+.only{position:absolute;left:50%;top:42px;translate:-50% 0;width:150px;height:150px;padding:22px;border-radius:34px;background:#fff;object-fit:contain}
+.only.bare{background:none;padding:0;opacity:.5}
+.y{background:var(--yellow)!important;color:#17130a!important}
+#toast{position:fixed;inset:auto 16px 22px;width:auto;max-width:440px;margin:0 auto;padding:14px 18px;border:0;border-radius:16px;background:#04222b;color:#fff;font-size:15px;line-height:1.7;text-align:center;box-shadow:0 10px 30px rgba(0,20,26,.4),0 0 0 1px rgba(255,255,255,.18)}
+body{transition:opacity .45s ease}.bye body{opacity:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

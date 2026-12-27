@@ -1,26 +1,31 @@
 // Service worker: يجعل المتجر (/play) والصفحة الرئيسية (/) وصفحة التشغيل (/game) تعمل بلا إنترنت.
 // ملاحظة: الألعاب والتطبيقات نفسها مواقع مستقلة تُعرض داخل إطار على نطاقات أخرى، ولا يستطيع هذا الملف تخزينها؛
 // تعمل بلا إنترنت فقط إن كان لكل منها service worker خاص بها.
-// عند أي تعديل على منطق التخزين ارفع رقم VERSION ليُحذف الكاش القديم.
-const VERSION = 'v3';
-const MAIN = 'pk-main-' + VERSION;   // صفحات المتجر + games.json + /api/manifest|icon|logo
+// عند أي تعديل على store.css أو store.js أو صورة في /img أو منطق التخزين ارفع رقم VERSION ليُحذف الكاش القديم،
+// ومعه الرقم نفسه في ?v= داخل play.html وapi/home.js.
+const VERSION = 'v4';
+const MAIN = 'pk-main-' + VERSION;   // صفحات المتجر وملفاتها وصورها + /api/list|manifest|icon|logo|pic
 const CROSS = 'pk-cross-' + VERSION; // صور وخطوط وأنماط من نطاقات أخرى (صور الألعاب، Google Fonts)
 const MAX_CROSS = 50;                // أقصى عدد عناصر في كاش النطاقات الأخرى (كروم يحسب كل استجابة opaque ≈ 7MB من المساحة)
 const MAX_API = 60;                  // أقصى عدد ردود /api/* في الكاش الرئيسي (كل تغيير للشعار يضيف /api/logo?v=... جديدًا)
 const NET_TIMEOUT = 4000;            // بعد هذه المدة (مللي ثانية) نعرض النسخة المخزّنة ونكمل التحديث في الخلفية
 const PAGES = ['/', '/play', '/game'];
-const PRECACHE = PAGES.concat(['/games.json', '/api/manifest', '/dev-logo.png', '/dev-logo-white.png']);
-const SAME_API = ['/api/manifest', '/api/icon', '/api/logo'];
-
-const isHttp = (u) => /^https?:\/\//i.test(String(u || ''));
-// نسخة مطابقة لـ slug في api/_net.js: النطاق، ويُضاف المسار إن لم يكن الجذر
-const slug = (u) => { try { const x = new URL(u), p = x.pathname.replace(/\/+$/, ''); return (x.hostname + (p ? '-' + p : '')).replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase(); } catch (e) { return ''; } };
+const Q = '?v=' + VERSION.slice(1);
+const CORE = PAGES.concat(['/api/list', '/store.css' + Q, '/store.js' + Q]); // لا تعمل الصفحات بدونها
+const PRECACHE = ['/api/manifest', '/img/wqar-white.webp'];
+const SAME_API = ['/api/manifest', '/api/icon', '/api/logo', '/api/pic'];
 
 self.addEventListener('install', (e) => {
-  self.skipWaiting();
   e.waitUntil((async () => {
     const c = await caches.open(MAIN);
-    // فشل عنصر واحد لا يُفشل التثبيت
+    // الصفحات وملفاتها تُحفظ كلها أو لا شيء: إن فشل واحد منها بقيت النسخة السابقة تعمل ويعيد المتصفح المحاولة، فلا تختلط نسختان
+    await Promise.all(CORE.map(async (p) => {
+      const r = await fetch(p, { cache: 'reload' });
+      if (!r.ok || r.redirected) throw new Error(p);
+      await c.put(p, r);
+    }));
+    self.skipWaiting();
+    // وهذه فشلها لا يُفشل التثبيت
     await Promise.all(PRECACHE.map(async (p) => {
       try {
         const r = await fetch(p, { cache: 'reload' });
@@ -51,10 +56,10 @@ self.addEventListener('fetch', (e) => {
     if (req.mode === 'navigate') {
       // صفحات المتجر فقط؛ لوحة التحكم /Muder وغيرها تذهب للشبكة كما هي
       if (PAGES.includes(url.pathname)) e.respondWith(page(e, url));
-    } else if (url.pathname === '/games.json') {
-      // لوحة التحكم تطلبه بـ no-store لتقارن بالنسخة الحقيقية: لا نتدخل
-      if (req.cache === 'no-store' || req.cache === 'reload') return;
+    } else if (url.pathname === '/api/list') {
       e.respondWith(networkFirst(e, req, url.origin + url.pathname));
+    } else if (/^\/(img\/|store\.(css|js)$)/.test(url.pathname)) {
+      e.respondWith(cacheFirst(e, req));
     } else if (SAME_API.includes(url.pathname)) {
       e.respondWith(swr(e, req, MAIN, false));
     }
@@ -94,6 +99,16 @@ async function page(e, url) {
   }
 }
 
+// ملفات الشكل وصور /img: لا تتغير إلا مع رقم نسخة جديد، فالمخزّن منها يكفي بلا أي طلب
+async function cacheFirst(e, req) {
+  const c = await caches.open(MAIN);
+  const hit = await c.match(req);
+  if (hit) return hit;
+  const r = await fetch(req);
+  if (r.ok) { try { await c.put(req, r.clone()); } catch (err) {} }
+  return r;
+}
+
 // النسخة المخزّنة فورًا، وتُحدَّث في الخلفية للمرة القادمة
 async function swr(e, req, name, cross) {
   const c = await caches.open(name);
@@ -127,9 +142,9 @@ async function trim(c, max) {
   const keys = await c.keys();
   await Promise.all(keys.slice(0, Math.max(0, keys.length - max)).map((k) => c.delete(k)));
 }
-// في الكاش الرئيسي نقلّم ردود /api/* فقط (الأقدم أولًا)، ولا نلمس الصفحات وgames.json
+// في الكاش الرئيسي نقلّم ردود /api/* فقط (الأقدم أولًا)، ولا نلمس الصفحات وملفاتها و/api/list
 async function trimApi(c) {
-  const api = (await c.keys()).filter((k) => new URL(k.url).pathname.startsWith('/api/'));
+  const api = (await c.keys()).filter((k) => new URL(k.url).pathname.startsWith('/api/') && !k.url.endsWith('/api/list'));
   await Promise.all(api.slice(0, Math.max(0, api.length - MAX_API)).map((k) => c.delete(k)));
 }
 
@@ -141,30 +156,22 @@ function offline() {
   { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
-// تسخين الكاش بعد التفعيل: صور الألعاب والأيقونات والشعارات والخط، كي تظهر بلا إنترنت حتى لو لم تُفتح الصفحة متصلًا بعد
+// تسخين الكاش بعد التفعيل: ما يُعرض فعلًا في الصفحتين (الأغلفة والأيقونات والشاشات والشعارات) والخط، كي تظهر بلا إنترنت.
+// أيقونة صفحة التشغيل /api/icon لا تُحمَّل هنا: تُحفظ وحدها عند فتح اللعبة أول مرة، فلا يُستهلك من بيانات الزائر ما لم يطلبه
 async function warm() {
   try {
     const c = await caches.open(MAIN);
     const x = await caches.open(CROSS);
-    const hit = await c.match('/games.json');
-    const d = hit ? await hit.clone().json() : {};
-    const list = Array.isArray(d) ? d : [].concat(d.games || [], d.apps || []);
-    const cross = new Set();
+    const hit = await c.match('/api/list');
+    const d = hit ? await hit.json() : {};
     const same = new Set();
-    const add = (u) => { if (isHttp(u)) cross.add(u); };
-    list.forEach((g) => {
-      add(g.image); add(g.icon);
-      const id = slug(g.url);
-      if (id) same.add('/api/icon?id=' + encodeURIComponent(id));
-    });
-    if (d.home) { add(d.home.image); add(d.home.logo); }
+    const cross = new Set();
+    const add = (u) => { if (/^https?:\/\//i.test(u || '')) cross.add(u); else if (/^\/[a-z]/i.test(u || '')) same.add(u); };
+    [].concat(d.games || [], d.apps || []).forEach((g) => { add(g.image); add(g.icon); add(g.shot); });
+    if (d.home) add(d.home.logo);
     if (d.site) add(d.site.logo);
     const home = await c.match('/');
-    if (home) {
-      const t = await home.clone().text();
-      (t.match(/\/api\/logo\?[^"'\s<>]+/g) || []).forEach((u) => same.add(u.replace(/&amp;/g, '&')));
-      (t.match(/https:\/\/fonts\.googleapis\.com\/css2?\?[^"'\s<>]+/g) || []).forEach((u) => cross.add(u.replace(/&amp;/g, '&')));
-    }
+    if (home) ((await home.text()).match(/https:\/\/fonts\.googleapis\.com\/css2?\?[^"'\s<>]+/g) || []).forEach((u) => cross.add(u.replace(/&amp;/g, '&')));
     const fonts = new Set();
     const grab = async (urls, cache, isCross) => {
       await Promise.all(Array.from(urls).slice(0, MAX_CROSS).map(async (u) => {
