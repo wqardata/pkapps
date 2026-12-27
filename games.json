@@ -19,7 +19,8 @@
       "url": "https://trkeez-gm.vercel.app/",
       "image": "https://trkeez-gm.vercel.app/og-image.jpg",
       "icon": "https://trkeez-gm.vercel.app/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "trkeez"
     },
     {
       "name": "بيتنا نظيف",
@@ -28,7 +29,8 @@
       "url": "https://cleanhouse-gm.vercel.app/",
       "image": "https://cleanhouse-gm.vercel.app/img/og-image.jpg",
       "icon": "https://cleanhouse-gm.vercel.app/img/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "cleanhouse"
     },
     {
       "name": "أهلًا ABC",
@@ -37,7 +39,8 @@
       "url": "https://ahlnabc-gm.vercel.app/",
       "image": "https://ahlnabc-gm.vercel.app/images/og.jpg",
       "icon": "https://ahlnabc-gm.vercel.app/images/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "ahlnabc"
     },
     {
       "name": "أصدقائي الحروف",
@@ -46,7 +49,8 @@
       "url": "https://horoofy-gm.vercel.app/",
       "image": "https://horoofy-gm.vercel.app/img/og-image.jpg",
       "icon": "https://horoofy-gm.vercel.app/img/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "horoofy"
     },
     {
       "name": "اضرب الأشرار",
@@ -55,7 +59,8 @@
       "url": "https://hitmouse-gm.vercel.app/",
       "image": "https://hitmouse-gm.vercel.app/og.jpg",
       "icon": "https://hitmouse-gm.vercel.app/icons/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "hitmouse"
     },
     {
       "name": "أبطال الغابة",
@@ -64,7 +69,8 @@
       "url": "https://abtalghaba-gm.vercel.app/",
       "image": "https://abtalghaba-gm.vercel.app/og-image.jpg",
       "icon": "https://abtalghaba-gm.vercel.app/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "abtalghaba"
     },
     {
       "name": "أطلق بوم",
@@ -73,7 +79,8 @@
       "url": "https://atleqbom-gm.vercel.app/",
       "image": "https://atleqbom-gm.vercel.app/og-image.png",
       "icon": "https://atleqbom-gm.vercel.app/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "atleqbom"
     },
     {
       "name": "تلويناتي",
@@ -82,7 +89,8 @@
       "url": "https://tlwenaty-gm.vercel.app/",
       "image": "https://tlwenaty-gm.vercel.app/og-image.jpg",
       "icon": "https://tlwenaty-gm.vercel.app/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "tlwenaty"
     },
     {
       "name": "أعدادي اللطيفة",
@@ -91,7 +99,8 @@
       "url": "https://a3dady-gm.vercel.app/",
       "image": "https://a3dady-gm.vercel.app/img/og-image.png",
       "icon": "https://a3dady-gm.vercel.app/img/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "a3dady"
     },
     {
       "name": "بطاقات الذاكرة",
@@ -100,16 +109,18 @@
       "url": "https://remshapes-gm.vercel.app/",
       "image": "https://remshapes-gm.vercel.app/og-image.png",
       "icon": "https://remshapes-gm.vercel.app/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "remshapes"
     },
     {
-      "name": "فكوهات – لعبة الفواكه",
+      "name": "فكوهات",
       "desc": "لعبة فواكه ممتعة: اجمع ٣ فواكه متطابقة أو أكثر وتقدّم في المراحل.",
       "tab": "تركيز",
       "url": "https://fakohat-gm.vercel.app/",
       "image": "https://fakohat-gm.vercel.app/og-image.jpg",
       "icon": "https://fakohat-gm.vercel.app/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "fakohat"
     },
     {
       "name": "نمور النشيط",
@@ -118,7 +129,8 @@
       "url": "https://bsbsqtta-gm.vercel.app/",
       "image": "https://bsbsqtta-gm.vercel.app/og-image.jpg",
       "icon": "https://bsbsqtta-gm.vercel.app/icons/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "bsbsqtta"
     }
   ],
   "home": {
@@ -134,15 +146,17 @@
       "url": "https://nazm.wqargroup.com/",
       "image": "https://nazm.wqargroup.com/og.png",
       "icon": "https://nazm.wqargroup.com/icon-512.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "nazm"
     },
     {
       "name": "شاشة الصغار",
-      "desc": "",
+      "desc": "ترفيه آمن للأطفال",
       "url": "https://kids.wqargroup.com/",
       "image": "https://kids.wqargroup.com/wp-content/themes/wqar-kids/assets/images/og-default.png",
       "icon": "https://kids.wqargroup.com/wp-content/uploads/2026/11/logo.webp",
-      "pwa": true
+      "pwa": true,
+      "wid": "kids"
     },
     {
       "name": "رواق العلم",
@@ -150,15 +164,20 @@
       "url": "https://edu.wqargroup.com/",
       "image": "https://edu.wqargroup.com/wp-content/themes/rewaq-theme/assets/og-default.jpg",
       "icon": "https://edu.wqargroup.com/wp-content/uploads/2026/10/cropped-%D9%84%D9%88%D8%AC%D9%88-%D8%B1%D9%88%D8%A7%D9%82-%D9%84%D9%88%D9%86%D9%8A%D9%86.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "edu"
     },
     {
       "name": "إذاعة وقار",
-      "desc": "صوتيات نقية تبث أنسام الراحة والمتعة والفائدة",
+      "desc": "صوتيات نقية في كل وقت",
       "url": "https://radio.wqargroup.com/",
       "image": "https://radio.wqargroup.com/wp-content/themes/sada-radio/assets/og-default.jpg",
       "icon": "https://radio.wqargroup.com/wp-content/uploads/2026/11/cropped-%D9%84%D9%88%D8%AC%D9%88-%D8%A5%D8%B0%D8%A7%D8%B9%D8%A9-1.png",
-      "pwa": true
+      "pwa": true,
+      "wid": "radio"
     }
-  ]
+  ],
+  "link": {
+    "on": 1798334658
+  }
 }
