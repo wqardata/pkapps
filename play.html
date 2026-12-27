@@ -81,7 +81,7 @@ function go(D){var G=D.games,
  F=G[Math.floor(Date.now()/864e5)%(G.length||1)]; /* لعبة اليوم: تتغير كل يوم وحدها */
  document.title=D.site.name;
  if(D.site.logo){var fi=document.createElement('link');fi.rel='icon';fi.href=D.site.logo;document.head.appendChild(fi)}
- $('w').innerHTML='<header class="hdr"><div class="wrap top"><a class="wl" href="/" aria-label="'+T(D.home.title)+'"><img src="/img/wqar-white.webp" alt=""></a><button class="sq" id="inst" type="button" hidden title="تثبيت المتجر" aria-label="تثبيت المتجر">'+I.inst+'</button><nav aria-label="أقسام المتجر"><a href="/">تطبيقات</a><a href="/play" aria-current="page">'+T(D.site.name)+'</a></nav></div></header><div class="strip"></div>'+
+ $('w').innerHTML=S.head(D,'/play')+'<div class="strip"></div>'+
  '<section class="sky"><div class="wrap he'+(F?'':' solo')+'"><div class="id">'+(D.site.logo?'<img src="'+T(D.site.logo)+'" alt="" width="128" height="128">':'')+'<div><h1>'+T(D.site.name)+'</h1>'+(D.site.desc?'<p>'+T(D.site.desc)+'</p>':'')+'</div></div>'+
  (F?'<a class="stage" style="'+S.tc(F)+'" href="'+T(F.url)+'" data-r="'+T(F.id)+'" data-f="store" aria-label="تشغيل '+T(F.name)+'">'+S.art(F,'',1)+'</a>':'')+'</div></section>'+
  (F?'<div class="wrap"><div class="today"><button class="t" type="button" data-d="'+T(F.id)+'"><b>لعبة اليوم</b>'+(F.desc?'<span class="clamp">'+T(F.desc)+'</span>':'')+'<span class="vh"> تفاصيل '+T(F.name)+'</span></button><div class="acts">'+S.bPlay(F)+'</div></div></div>':'');
@@ -105,9 +105,13 @@ function go(D){var G=D.games,
  async function inst(){if(!evp){S.toast(how(),10000);return}var ev=evp;evp=null;try{ev.prompt();await ev.userChoice}catch(e){}if(ov.open)ov.close()}
  ov.onclick=function(e){if(e.target===ov||e.target.closest('.x'))ov.close();else if(e.target.closest('.y'))inst()};
  ib.hidden=!!S.standalone;ib.onclick=inst;
+ /* «تثبيت المتجر» من القائمة: يفتح النافذة نفسها، ومن الرئيسية يأتي بالرابط /play?install */
+ function ask(){if(!S.standalone&&!ov.open)ov.showModal()}
+ document.querySelector('.ins').onclick=function(e){e.preventDefault();ask()};
+ if(/^\?install\b/.test(location.search)){history.replaceState(null,'','/play'+location.hash);ask()}
  setTimeout(function(){t2=true;if(evp||S.IOS||S.INAPP)show()},2000);
  ready=function(){if(t2)show()};
- addEventListener('appinstalled',function(){evp=null;ib.hidden=true;if(ov.open)ov.close()});
+ addEventListener('appinstalled',function(){evp=null;ib.hidden=true;S.installed=true;if(ov.open)ov.close()});
 }
 /* حدث التثبيت قد يسبق وصول البيانات، فنلتقطه من البداية */
 var evp=null,ready=function(){};

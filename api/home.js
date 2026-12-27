@@ -1,7 +1,7 @@
 // GET /  (عبر rewrite في vercel.json) -> الصفحة الرئيسية: واجهة المتجر، والتطبيق المختار، وبقية التطبيقات، ثم مدخل متجر الألعاب /play.
 // النصوص والعناصر كلها من games.json عبر _store.js. والتنسيق المشترك في store.css، والأزرار وصفحة التفاصيل في store.js
 const store = require('./_store');
-const { T, art, face, bPlay, foot } = require('../store.js');
+const { T, art, face, bPlay, head, foot } = require('../store.js');
 const { ver } = store;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -71,7 +71,7 @@ const page = (d) => {
   // أغلفة الألعاب: الأحدث أولًا، وما لا صورة له يتأخر. صفوف كاملة من ثلاثة
   const w = games.length < 3 ? games.length : Math.min(9, games.length - games.length % 3);
   const wall = games.slice().sort((a, b) => !a.image - !b.image).slice(0, w);
-  return `<header class="hdr"><div class="wrap top"><a class="wl" href="/" aria-label="${T(home.title)}"><img src="/img/wqar-white.webp" alt=""></a><nav aria-label="أقسام المتجر"><a href="/" aria-current="page">تطبيقات</a><a href="/play">${T(site.name)}</a></nav></div></header>
+  return `${head(d, '/')}
 <div class="hero"><img class="bg" src="/img/wqar-white.webp" alt="">
 <div class="wrap he${fan.length ? '' : ' solo'}"><div class="id">${home.logo ? `<img src="${T(home.logo)}" alt="" width="128" height="128">` : ''}<div><h1>${T(home.title)}</h1>${home.desc ? `<p>${T(home.desc)}</p>` : ''}</div></div><div class="fan" aria-hidden="true">${fan.map((a) => face(a, 1)).join('')}</div></div></div>
 <main class="wrap">

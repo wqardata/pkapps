@@ -16,6 +16,11 @@ function art(g,cls,now){return g.image?'<img class="'+(cls||'')+'" src="'+T(g.im
 function face(a,now){var l=(now===1?'':' loading="lazy"')+' data-a="'+T(a.id)+'">';
  return a.shot?'<span class="phone"><img src="'+T(a.shot)+'" alt="" width="390" height="800"'+l+'</span>':a.icon?'<img class="only" src="'+T(a.icon)+'" alt="" width="150" height="150"'+l:'<img class="only bare" src="/img/wqar-white.webp" alt="">'}
 function bPlay(o){var n=o.app?'فتح':'تشغيل';return'<a class="b play y" href="'+T(o.url)+'" '+(o.app?'data-app':'data-r="'+T(o.id)+'" data-f="store"')+' aria-label="'+n+' '+T(o.name)+'">'+(o.app?I.win:I.play)+'<span>'+n+'</span></a>'}
+/* الترويسة. على الحاسوب رابطان ظاهران، وعلى الجوال زر قائمة كما في وقار. cur: الصفحة الحالية */
+function head(d,cur){var one=function(u,n){return'<a href="'+u+'"'+(u===cur?' aria-current="page"':'')+'>'+n+'</a>'},ins=cur==='/play'?'<button class="sq" id="inst" type="button" hidden title="تثبيت المتجر" aria-label="تثبيت المتجر">'+I.inst+'</button>':'';
+ return'<header class="hdr"><div class="wrap top"><a class="wl" href="/" aria-label="'+T(d.home.title)+'"><img src="/img/wqar-white.webp" alt=""></a>'+ins+
+ '<button class="mb" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>'+
+ '<nav id="nav" aria-label="أقسام المتجر">'+one('/','تطبيقات')+one('/play',T(d.site.name))+'<a class="ins" href="/play?install" hidden>تثبيت المتجر</a></nav></div></header>'}
 /* الفوتر: الشعار يمينًا والمنصات يسارًا، وليوتيوب أيقونة واحدة تفتح نافذة القناتين. الروابط والأسماء من games.json (home) */
 var P={yt:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.070 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',tg:'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z',x:'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'};
 function pi(k){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>'}
@@ -25,7 +30,7 @@ function foot(d){var s=d.home.social,Y=s.yt,ot=' target="_blank" rel="noopener"'
  if(Y.length>1)h+='<span class="ytb">'+one('yt',Y[0].url,'يوتيوب',' role="button" aria-haspopup="true" aria-expanded="false" aria-controls="ytp"')+'<span class="pop" id="ytp" hidden>'+Y.map(function(y){return'<a href="'+T(y.url)+'"'+ot+'>'+pi('yt')+'<span>'+T(y.name)+'</span></a>'}).join('')+'</span></span>';
  if(s.tg)h+=one('tg',s.tg,'تليجرام');if(s.x)h+=one('x',s.x,'إكس');
  return'<div class="wrap"><a href="/" aria-label="'+T(d.home.title)+'"><img src="/img/wqar-white.webp" alt="" width="60" height="42" loading="lazy"></a>'+(h?'<div class="so">'+h+'</div>':'')+'</div>'}
-return{I:I,T:T,foot:foot,tc:tc,art:art,face:face,bPlay:bPlay}})();
+return{I:I,T:T,head:head,foot:foot,tc:tc,art:art,face:face,bPlay:bPlay}})();
 if(typeof module!=='undefined')module.exports=S;
 
 /* D: بيانات الصفحة {games,apps}، تضعها الصفحة قبل استدعاء S.start */
@@ -86,6 +91,14 @@ addEventListener('pageshow',function(){document.documentElement.classList.remove
 /* الترويسة الزجاجية بعد النزول */
 var root=document.documentElement,scr=function(){root.classList.toggle('scr',scrollY>10)};
 addEventListener('scroll',scr,{passive:true});addEventListener('pageshow',scr);scr();
+/* قائمة الجوال: تُغلق بالضغط خارجها أو Esc. ورابط التثبيت يختفي لمن فتح المتجر المثبّت */
+function menu(on){var b=document.querySelector('.mb');if(b&&(b.getAttribute('aria-expanded')==='true')!==on){b.setAttribute('aria-expanded',on);
+ if(on)document.querySelector('.ins').hidden=!!standalone||S.installed===true}}
+document.addEventListener('click',function(e){var b=e.target.closest('.mb'),c=e.target.closest('#nav a[aria-current]');
+ if(c&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();scrollTo({top:0})}
+ menu(!!b&&b.getAttribute('aria-expanded')!=='true')});
+document.addEventListener('keydown',function(e){var b=document.querySelector('.mb');if(e.key==='Escape'&&b&&b.getAttribute('aria-expanded')==='true'){menu(false);b.focus()}});
+addEventListener('pageshow',function(){menu(false)});
 /* نافذة قناتي يوتيوب: تُغلق بالضغط خارجها أو Esc. وبلا جافاسكربت تفتح الأيقونة القناة الأولى */
 function yt(on){var p=document.getElementById('ytp');if(!p||p.hidden!==on)return;p.hidden=!on;p.previousElementSibling.setAttribute('aria-expanded',on);
  if(on){p.style.setProperty('--x','0px');var r=p.getBoundingClientRect(),w=root.clientWidth;p.style.setProperty('--x',(r.left<8?8-r.left:r.right>w-8?w-8-r.right:0)+'px')}}
