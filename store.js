@@ -15,8 +15,9 @@ function art(g,cls,now){return g.image?'<img class="'+(cls||'')+'" src="'+T(g.im
 /* صورة تطبيق: شاشته في هاتف، أو أيقونته، أو شعار وقار */
 function face(a,now){var l=(now===1?'':' loading="lazy"')+' data-a="'+T(a.id)+'">';
  return a.shot?'<span class="phone"><img src="'+T(a.shot)+'" alt="" width="390" height="800"'+l+'</span>':a.icon?'<img class="only" src="'+T(a.icon)+'" alt="" width="150" height="150"'+l:'<img class="only bare" src="/img/wqar-white.webp" alt="">'}
-function bPlay(o){return'<a class="b play y" href="'+T(o.url)+'" data-r="'+T(o.id)+'" data-f="'+(o.app?'home':'store')+'" aria-label="تشغيل '+T(o.name)+'">'+I.play+'<span>تشغيل</span></a>'}
-function bWin(o,l,cls){return'<a class="b sec w'+(l?'':' ic')+(cls?' '+cls:'')+'" data-w="'+(o.app?'a':'g')+'" href="'+T(o.url)+'" target="_blank" rel="noopener" title="فتح في نافذة أخرى" aria-label="فتح '+T(o.name)+' في نافذة أخرى">'+I.win+(l?'<span>فتح في نافذة أخرى</span>':'')+'</a>'}
+function bPlay(o){return'<a class="b play y" href="'+T(o.url)+'" '+(o.app?'data-app':'data-r="'+T(o.id)+'" data-f="store"')+' aria-label="تشغيل '+T(o.name)+'">'+I.play+'<span>تشغيل</span></a>'}
+/* فتح في نافذة أخرى: للألعاب وحدها (التطبيقات تفتح في موقعها أصلًا)، وأيقونة صغيرة دائمًا، فالأساس زر «تشغيل» */
+function bWin(o){return'<a class="b sec w ic" href="'+T(o.url)+'" target="_blank" rel="noopener" title="فتح في نافذة أخرى" aria-label="فتح '+T(o.name)+' في نافذة أخرى">'+I.win+'</a>'}
 /* الفوتر: الشعار يمينًا والمنصات يسارًا، وليوتيوب أيقونة واحدة تفتح نافذة القناتين. الروابط والأسماء من games.json (home) */
 var P={yt:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.070 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',tg:'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z',x:'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'};
 function pi(k){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>'}
@@ -52,7 +53,7 @@ addEventListener('error',function(e){var m=e.target;if(m&&m.tagName==='IMG')brok
 var dlg=S.dlg=document.createElement('dialog'),mine=false;document.body.appendChild(dlg);
 function detail(id){
  var g=find(D.games,id),a=!g&&find(D.apps,id),o=g||a;if(!o)return false;
- var acts='<div class="acts">'+S.bPlay(o)+S.bWin(o,1)+'</div>',ds=o.desc?'<p class="desc">'+T(o.desc)+'</p>':'',h='<button class="sq x" type="button" aria-label="إغلاق">'+I.x+'</button>';
+ var acts='<div class="acts">'+S.bPlay(o)+(g?S.bWin(g):'')+'</div>',ds=o.desc?'<p class="desc">'+T(o.desc)+'</p>':'',h='<button class="sq x" type="button" aria-label="إغلاق">'+I.x+'</button>';
  if(g){var R=g.tab?D.games.filter(function(x){return x.tab===g.tab&&x!==g}).slice(0,8):[];
   h+='<div class="dgame" style="'+S.tc(g)+'"><div class="art">'+(g.image?'<img class="bl" src="'+T(g.image)+'" alt="">':'')+S.art(g,'im',1)+'</div><div class="dt">'+(g.tab?'<p class="kind">'+T(g.tab)+'</p>':'')+'<h2 id="dh">'+T(g.name)+'</h2>'+ds+acts+'</div>'+
   (R.length?'<div class="more"><h3>ألعاب أخرى في '+T(g.tab)+'</h3><div class="row">'+R.map(function(x){return'<button type="button" data-d="'+T(x.id)+'" aria-label="'+T(x.name)+'" style="'+S.tc(x)+'">'+S.art(x)+'</button>'}).join('')+'</div></div>':'')+'</div>'}
@@ -75,16 +76,17 @@ document.addEventListener('click',function(e){
  var d=e.target.closest('[data-d]');
  if(d){if(dlg.open){history.replaceState(null,'','#'+d.dataset.d);detail(d.dataset.d)}else if(location.hash!=='#'+d.dataset.d){mine=true;location.hash=d.dataset.d}else detail(d.dataset.d);return}
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
- var a=e.target.closest('a[data-r]'),w=e.target.closest('a.w');
- /* تشغيل: على الجوال داخل المتجر (/game) فلا يخرج المستخدم منه، وعلى الحاسوب موقع اللعبة أو التطبيق مباشرة. وقبله تلاشٍ قصير */
- if(a){e.preventDefault();var u=MOB?'/game?id='+encodeURIComponent(a.dataset.r)+'&from='+a.dataset.f:a.href,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var a=e.target.closest('a[data-r],a[data-app]'),w=e.target.closest('a.w');
+ /* تشغيل: التطبيق يفتح في موقعه المستقل دائمًا. واللعبة على الجوال داخل المتجر (/game) وعلى الحاسوب في موقعها مباشرة. وقبله تلاشٍ قصير */
+ if(a){e.preventDefault();var ap='app'in a.dataset;if(ap&&chrome(a))return;var u=MOB&&!ap?'/game?id='+encodeURIComponent(a.dataset.r)+'&from='+a.dataset.f:a.href,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!still){document.documentElement.classList.add('bye')}setTimeout(function(){location.href=u},still?0:450)}
- /* فتح في نافذة أخرى: صفحة ويب عادية خارج المتجر، وهناك يظهر تثبيتها المستقل إن كانت تدعمه.
-    أندرويد والمتجر مثبّت: الرابط العادي يُفتح داخل المتجر، لذا نستعمل intent:// لفتحه في Chrome نفسه (مع رابط احتياطي) */
- if(w){if(standalone&&/Android/i.test(UA)&&!INAPP){e.preventDefault();var x=new URL(w.href);
-   location.href='intent://'+x.host+x.pathname+x.search+x.hash+'#Intent;scheme='+x.protocol.replace(':','')+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(w.href)+';end'}
+ /* فتح في نافذة أخرى: صفحة ويب عادية خارج المتجر، وهناك يظهر تثبيتها المستقل إن كانت تدعمه. */
+ if(w){if(standalone&&/Android/i.test(UA)&&!INAPP){e.preventDefault();chrome(w)}
   var seen=0;try{seen=localStorage.getItem('pk_tip_win');localStorage.setItem('pk_tip_win','1')}catch(z){}
-  if(!seen)toast(w.dataset.w==='a'?'فُتح التطبيق في المتصفح. لتثبيته كتطبيق مستقل اختر «تثبيت التطبيق» من قائمة المتصفح.':'فُتحت اللعبة في المتصفح. لتثبيتها كتطبيق مستقل اختر «تثبيت التطبيق» من قائمة المتصفح.',9000)}});
+  if(!seen)toast('فُتحت اللعبة في المتصفح. لتثبيتها كتطبيق مستقل اختر «تثبيت التطبيق» من قائمة المتصفح.',9000)}});
+/* أندرويد والمتجر مثبّت: الرابط العادي يُفتح داخل المتجر، لذا نستعمل intent:// لفتحه في Chrome نفسه (مع رابط احتياطي) */
+function chrome(l){if(!standalone||!/Android/i.test(UA)||INAPP)return false;var x=new URL(l.href);
+ location.href='intent://'+x.host+x.pathname+x.search+x.hash+'#Intent;scheme='+x.protocol.replace(':','')+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(l.href)+';end';return true}
 addEventListener('pageshow',function(){document.documentElement.classList.remove('bye')});
 
 /* الترويسة الزجاجية بعد النزول */

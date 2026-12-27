@@ -151,6 +151,8 @@ fetch('/api/list').then(function(r){return r.json()}).then(function(d){
   var g=G.filter(function(x){return slug(x.url)===id})[0];
   if(!g){msg('اللعبة غير موجودة');return}
   /* الموبايل: يُعرض التطبيق داخل المتجر بتلاشٍ ولا يخرج المستخدم منه. الحاسوب: يفتح موقع التطبيق مباشرةً كما كان */
+  /* التطبيقات تفتح في موقعها المستقل، والألعاب وحدها داخل المتجر */
+  if((d.apps||[]).indexOf(g)>=0){location.replace(g.url);return}
   if(!(/Android|iPhone|iPad|iPod|Mobile/i.test(UA)||IOS)){location.replace(g.url);return}
   APP=!Array.isArray(d)&&!(d.games||[]).some(function(x){return slug(x.url)===id});
   document.title=g.name;

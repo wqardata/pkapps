@@ -1,4 +1,4 @@
-:root{--brand:linear-gradient(225deg,#0f4c7d,#0a2a52);--glass:13,56,99;--top:72px}
+:root{--brand:linear-gradient(225deg,#0a76a5,#0a4f8c);--glass:10,84,140;--top:72px}
 :root{color-scheme:light;--bg:#fff;--sf:#fff;--text:#0d2b31;--muted:#48646a;--soft:#e3eef7;--soft-t:#0c4576;--line:#d5e4e5;--yellow:#edb900;--frame:#0b1214;--focus:#c98a00;--f:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;--h:Cairo,"Segoe UI",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--top);-webkit-text-size-adjust:100%}
@@ -57,7 +57,7 @@ dialog .x{position:sticky;top:14px;z-index:5;float:left;margin:14px 0 -60px 14px
 .dt h2{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.35}
 .dt .kind{font-family:var(--h);font-weight:700;color:var(--muted)}
 .dt .desc{text-wrap:pretty;margin-top:8px;font-size:18px;max-width:56ch}
-.dt .acts{margin-top:22px;flex-wrap:wrap}.dt .acts .b{padding-inline:18px}
+.dt .acts{margin-top:22px}.dt .acts .play{padding-inline:34px}
 .dgame .art{position:relative;overflow:hidden;background:var(--c,#0a6fb5)}
 .dgame .art .bl{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px)}
 .dgame .art .im{position:relative;width:min(640px,100%);height:auto;margin:auto;aspect-ratio:640/336;object-fit:cover}
@@ -83,7 +83,7 @@ dialog .x{position:sticky;top:14px;z-index:5;float:left;margin:14px 0 -60px 14px
  .id{flex-direction:column;gap:6px;text-align:center}.id img{width:88px;height:88px}
  dialog{border-radius:26px}
  .dt{padding:22px 20px 26px}.more{padding:0 0 24px}.more h3{padding-inline:20px}
- .dt .acts .play{flex:1 1 100%}.dt .acts .sec{flex:1 1 auto;padding:0 12px;font-size:15px}
+ .dt .acts .play{flex:1}
  .dapp{display:flex;flex-direction:column-reverse}.dapp .dt{align-self:stretch;padding:22px 20px 26px}
  .dapp{min-height:0}.dapp .side{height:270px;flex:none}.dapp .side .phone{top:26px;width:190px}
  .dapp .ico{width:60px;height:60px;margin-bottom:8px}

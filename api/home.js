@@ -1,7 +1,7 @@
 // GET /  (عبر rewrite في vercel.json) -> الصفحة الرئيسية: واجهة المتجر، والتطبيق المختار، وبقية التطبيقات، ثم مدخل متجر الألعاب /play.
 // النصوص والعناصر كلها من games.json عبر _store.js. والتنسيق المشترك في store.css، والأزرار وصفحة التفاصيل في store.js
 const store = require('./_store');
-const { T, art, face, bPlay, bWin, foot } = require('../store.js');
+const { T, art, face, bPlay, foot } = require('../store.js');
 const { ver } = store;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -37,7 +37,6 @@ const CSS = `
 .bar>img{width:56px;height:56px;border-radius:14px;background:#fff;object-fit:contain;padding:4px;flex:none}
 .bar>span{flex:1;min-width:0}.bar small{-webkit-line-clamp:3}.bar b{font-size:1.2rem;font-weight:700;line-height:1.45}.bar small{font-size:.88rem;line-height:1.5;opacity:.94}
 .bar .b{min-height:44px;padding:0 18px}.bar .b svg{display:none}
-.k .win{position:absolute;top:14px;left:14px;width:44px;min-height:44px;border-radius:14px;background:rgba(0,26,32,.5);color:#fff}
 /* إعلان ألعاب الصغار: سماوي الشعار، والأغلفة من البيانات والأحدث أولا */
 .door{position:relative;display:grid;grid-template:minmax(0,1fr)/372px minmax(0,1fr);height:400px;margin-top:72px;border-radius:24px;overflow:hidden;color:#04222b;background:linear-gradient(225deg,#3cc6ea,#23bde5 55%)}
 .door:focus-visible{outline-offset:4px}
@@ -53,15 +52,15 @@ const CSS = `
  .he{display:block;padding:0 0 70px}.id h1{font-size:1.95rem}.id p{font-size:.98rem;line-height:1.55;max-width:320px;margin-inline:auto}
  .fan{height:206px;margin-top:16px}.fan .phone{width:138px;height:236px;border-width:5px;border-radius:24px}.fan .phone img{border-radius:19px}
  .feat{margin-top:-62px;flex-wrap:wrap;gap:14px;padding:16px;border-radius:20px}.feat .o{flex:1 1 100%;gap:12px}.feat .ic0{width:58px;height:58px}.feat .o b{font-size:1.25rem}.feat .o span span{font-size:.95rem;line-height:1.5}
- .feat .acts{width:100%}.feat .acts .play{flex:1}.feat .acts .sec{flex:1.5;padding:0 8px;font-size:15px}
+ .feat .acts{width:100%}.feat .acts .play{flex:1}
  .hd{margin:38px 0 14px}.hd h2{font-size:1.4rem}
  .grid,.grid[class]{grid-template-columns:minmax(0,1fr);gap:16px}.grid .k:nth-child(n),.grid.odd .k:first-child{grid-column:auto}.wall{padding-top:0!important}.k{height:284px}.k .phone{top:16px;width:190px;height:400px;border-width:7px;border-radius:32px}.k .phone img{border-radius:25px}.bar b{font-size:1.08rem}
  .door{display:block;height:auto;margin-top:44px;padding:26px 0 34px}.door .tx{align-items:center;text-align:center;padding:0 16px}.door .lg{width:92px;height:92px}.door h2{font-size:2.1rem}.door p{font-size:1.05rem}.door .b{margin-top:14px;min-height:50px}
  .wall,.wall[class]{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 20px;margin-top:34px;rotate:-4deg}.wall.w1{grid-template-columns:minmax(0,1fr)}.wall>*{border-radius:14px}.wall>:nth-child(n){translate:none}.wall>:nth-child(n+5){display:none}
 }
-@media(max-width:370px){.feat .acts{gap:8px}.feat .acts .play{padding:0 10px}.feat .acts .sec svg{display:none}.feat .acts .sec{font-size:14px}.bar small{-webkit-line-clamp:3}.bar .b{padding:0 13px}}`;
+@media(max-width:370px){.bar small{-webkit-line-clamp:3}.bar .b{padding:0 13px}}`;
 
-const card = (a) => `<div class="k" style="--c:${a.c}">${a.shot ? `<img class="bgk" src="${T(a.shot)}" alt="" loading="lazy" decoding="async">` : ''}${face(a)}<button class="hit" type="button" data-d="${T(a.id)}" aria-label="تفاصيل ${T(a.name)}"></button>${bWin(a, 0, 'win')}<div class="bar">${a.icon ? `<img src="${T(a.icon)}" alt="" width="56" height="56" loading="lazy">` : ''}<span><b class="clamp">${T(a.name)}</b>${a.desc ? `<small class="clamp">${T(a.desc)}</small>` : ''}</span>${bPlay(a)}</div></div>`;
+const card = (a) => `<div class="k" style="--c:${a.c}">${a.shot ? `<img class="bgk" src="${T(a.shot)}" alt="" loading="lazy" decoding="async">` : ''}${face(a)}<button class="hit" type="button" data-d="${T(a.id)}" aria-label="تفاصيل ${T(a.name)}"></button><div class="bar">${a.icon ? `<img src="${T(a.icon)}" alt="" width="56" height="56" loading="lazy">` : ''}<span><b class="clamp">${T(a.name)}</b>${a.desc ? `<small class="clamp">${T(a.desc)}</small>` : ''}</span>${bPlay(a)}</div></div>`;
 
 const page = (d) => {
   const { site, home, games, apps } = d;
@@ -76,7 +75,7 @@ const page = (d) => {
 <div class="hero"><img class="bg" src="/img/wqar-white.webp" alt="">
 <div class="wrap he${fan.length ? '' : ' solo'}"><div class="id">${home.logo ? `<img src="${T(home.logo)}" alt="" width="128" height="128">` : ''}<div><h1>${T(home.title)}</h1>${home.desc ? `<p>${T(home.desc)}</p>` : ''}</div></div><div class="fan" aria-hidden="true">${fan.map((a) => face(a, 1)).join('')}</div></div></div>
 <main class="wrap">
-${f ? `<div class="feat"><button class="o" type="button" data-d="${T(f.id)}">${f.icon ? `<img class="ic0" src="${T(f.icon)}" alt="" width="76" height="76">` : ''}<span><b>${T(f.name)}</b>${f.desc ? `<span>${T(f.desc)}</span>` : ''}<span class="vh"> تفاصيل</span></span></button><div class="acts">${bPlay(f)}${bWin(f, 1)}</div></div>` : ''}
+${f ? `<div class="feat"><button class="o" type="button" data-d="${T(f.id)}">${f.icon ? `<img class="ic0" src="${T(f.icon)}" alt="" width="76" height="76">` : ''}<span><b>${T(f.name)}</b>${f.desc ? `<span>${T(f.desc)}</span>` : ''}<span class="vh"> تفاصيل</span></span></button><div class="acts">${bPlay(f)}</div></div>` : ''}
 ${n ? `<div class="hd"><h2>تطبيقات</h2></div><div class="grid n${n} r${n % 3}${n % 2 ? ' odd' : ''}">${rest.map(card).join('\n')}</div>` : ''}
 ${w ? `<a class="door" href="/play"><div class="tx">${site.logo ? `<img class="lg" src="${T(site.logo)}" alt="" width="112" height="112" loading="lazy">` : ''}<h2 class="clamp">${T(site.name)}</h2>${site.desc ? `<p class="clamp">${T(site.desc)}</p>` : ''}<span class="b y">دخول</span></div><div class="wall w${w}" aria-hidden="true">${wall.map((g) => art(g)).join('')}</div></a>` : ''}
 </main>
@@ -106,7 +105,7 @@ module.exports = (req, res) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#0c3a68">
+<meta name="theme-color" content="#0a6398">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(title)}">
 <meta property="og:locale" content="ar_AR">
