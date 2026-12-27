@@ -70,7 +70,7 @@
  .today{margin-top:-54px;flex-wrap:wrap;gap:12px;padding:16px}.today .t{flex:1 1 100%}.today b{font-size:1.25rem}.today .t span{font-size:.98rem}.today .acts{width:100%}.today .play{flex:1}
  .tabs{margin-top:20px}.tabs>div{gap:8px;padding:10px 16px;scroll-padding:16px;justify-content:flex-start}.tab{min-height:50px;font-size:1rem;gap:9px;padding:5px 14px 5px 5px;border-radius:16px}.tab img{width:58px;height:40px;border-radius:11px}.tab.all{padding-inline:20px}
  .toys{--g:12px;gap:16px var(--g);padding-top:8px}.toy{border-radius:18px}.toy .in{padding:8px 10px 10px;gap:8px}.toy .say{font-size:.9rem;line-height:1.5;min-height:44px;align-items:flex-start}
- .toy .say .clamp{-webkit-line-clamp:4}.toy .b{min-height:44px;font-size:15px}.toy .play{padding:0 6px;min-width:0}.toy .play svg{display:none}.toy .b.ic{width:44px}.toy .acts{gap:8px}.toy .noimg{font-size:15px;padding:8px}
+ .toy .say .clamp{-webkit-line-clamp:4}.toy .b{min-height:44px;font-size:15px}.toy .play{padding:0 6px;min-width:0}.toy .play svg{display:none}.toy .acts{gap:8px}.toy .noimg{font-size:15px;padding:8px}
  .toy:last-child:nth-child(odd){flex-basis:100%}
 }
 </style></head><body>
@@ -86,13 +86,13 @@ function go(D){var G=D.games,
  $('w').innerHTML='<header class="hdr"><div class="wrap top"><a class="wl" href="/" aria-label="'+T(D.home.title)+'"><img src="/img/wqar-white.webp" alt=""></a><button class="sq" id="inst" type="button" hidden title="تثبيت المتجر" aria-label="تثبيت المتجر">'+I.inst+'</button><nav aria-label="أقسام المتجر"><a href="/">تطبيقات</a><a href="/play" aria-current="page">'+T(D.site.name)+'</a></nav></div></header><div class="strip"></div>'+
  '<section class="sky"><div class="wrap he'+(F?'':' solo')+'"><div class="id">'+(D.site.logo?'<img src="'+T(D.site.logo)+'" alt="" width="128" height="128">':'')+'<div><h1>'+T(D.site.name)+'</h1>'+(D.site.desc?'<p>'+T(D.site.desc)+'</p>':'')+'</div></div>'+
  (F?'<a class="stage" style="'+S.tc(F)+'" href="'+T(F.url)+'" data-r="'+T(F.id)+'" data-f="store" aria-label="تشغيل '+T(F.name)+'">'+S.art(F,'',1)+'</a>':'')+'</div></section>'+
- (F?'<div class="wrap"><div class="today"><button class="t" type="button" data-d="'+T(F.id)+'"><b>لعبة اليوم</b>'+(F.desc?'<span class="clamp">'+T(F.desc)+'</span>':'')+'<span class="vh"> تفاصيل '+T(F.name)+'</span></button><div class="acts">'+S.bPlay(F)+S.bWin(F)+'</div></div></div>':'');
+ (F?'<div class="wrap"><div class="today"><button class="t" type="button" data-d="'+T(F.id)+'"><b>لعبة اليوم</b>'+(F.desc?'<span class="clamp">'+T(F.desc)+'</span>':'')+'<span class="vh"> تفاصيل '+T(F.name)+'</span></button><div class="acts">'+S.bPlay(F)+'</div></div></div>':'');
  var TB=D.site.tabs; /* ما فيه ألعاب فقط: التبويب الفارغ لا يظهر، ويعود وحده عند إضافة لعبة إليه */
  function tabs(){if(G.length<2||TB.length<2){$('tb').hidden=true;$('g').style.paddingTop='34px';return}
   $('tb').firstChild.innerHTML='<button class="tab all" type="button" data-t="" aria-pressed="true">الكل</button>'+TB.map(function(t){var g=G.filter(function(x){return x.tab===t&&x.image})[0]||{};return'<button class="tab" type="button" data-t="'+T(t)+'" aria-pressed="false">'+T(t)+(g.image?'<img src="'+T(g.image)+'" alt="" width="72" height="44" loading="lazy" decoding="async">':'')+'</button>'}).join('');
   $('tb').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;cur=b.dataset.t;$('tb').querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw();
    b.scrollIntoView({inline:'center',block:'nearest'});if($('tb').getBoundingClientRect().top<=$('tb').previousElementSibling.querySelector('.hdr').offsetHeight)$('g').scrollIntoView()}}
- function draw(){$('g').innerHTML=G.filter(function(g){return !cur||g.tab===cur}).map(function(g){return'<li class="toy" style="'+S.tc(g)+'"><a class="pic" href="'+T(g.url)+'" data-r="'+T(g.id)+'" data-f="store" aria-label="تشغيل '+T(g.name)+'">'+S.art(g)+'</a><div class="in"><button class="say" type="button" data-d="'+T(g.id)+'" aria-label="تفاصيل '+T(g.name)+'"><span class="clamp">'+T(g.desc||g.tab||g.name)+'</span></button><div class="acts">'+S.bPlay(g)+S.bWin(g)+'</div></div></li>'}).join('');
+ function draw(){$('g').innerHTML=G.filter(function(g){return !cur||g.tab===cur}).map(function(g){return'<li class="toy" style="'+S.tc(g)+'"><a class="pic" href="'+T(g.url)+'" data-r="'+T(g.id)+'" data-f="store" aria-label="تشغيل '+T(g.name)+'">'+S.art(g)+'</a><div class="in"><button class="say" type="button" data-d="'+T(g.id)+'" aria-label="تفاصيل '+T(g.name)+'"><span class="clamp">'+T(g.desc||g.tab||g.name)+'</span></button><div class="acts">'+S.bPlay(g)+'</div></div></li>'}).join('');
   if(!G.length)$('g').outerHTML='<p class="none">لا توجد ألعاب بعد.</p>'}
  if(D.home.social)document.querySelector('.ft').innerHTML=S.foot(D);
  tabs();draw();S.start({games:G,apps:[]});
